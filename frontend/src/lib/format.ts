@@ -22,3 +22,17 @@ export function errorText(error: unknown): string {
   if (typeof error === "object" && error !== null && "info" in error) return String((error as { info: unknown }).info);
   return String(error);
 }
+
+/** What a project's on-chain status means to an investor. */
+export const STATUS_LABEL: Record<string, string> = {
+  Raising: "Raising funds",
+  Building: "Under construction",
+  Completed: "Delivered",
+  Failed: "Stopped, refunds open",
+};
+
+/** "Casa Nogal — 8 townhouses" → title "Casa Nogal", kind "8 townhouses". */
+export function splitName(name: string): { title: string; kind: string | null } {
+  const at = name.indexOf(" — ");
+  return at < 0 ? { title: name, kind: null } : { title: name.slice(0, at), kind: name.slice(at + 3) };
+}

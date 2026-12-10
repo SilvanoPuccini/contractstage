@@ -1,50 +1,210 @@
+/* --------------------------------------------------------------- hero */
+
 .hero {
+  /* Full bleed out of the page frame, flush with the top bar. */
+  margin: calc(-1 * var(--space-6)) calc(50% - 50vw) 0;
+  background: var(--forest);
+  color: #eef0ec;
+}
+
+.heroFrame {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: var(--space-5);
-  align-items: end;
-  padding-bottom: var(--space-5);
-  margin-bottom: var(--space-5);
-  border-bottom: 2px solid var(--graphite);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  padding-block: var(--space-6);
 }
 
 .pitch {
   display: grid;
   gap: var(--space-4);
+  align-content: center;
+}
+
+.pitch h1 {
+  color: #f6f5f0;
+  max-width: 13ch;
 }
 
 .lede {
   font-size: var(--step-1);
-  line-height: 1.55;
-  color: var(--graphite-soft);
+  line-height: 1.6;
+  color: #c5d0cb;
+  max-width: 46ch;
 }
 
-.skyline {
+.cta {
   display: flex;
-  align-items: flex-end;
   gap: var(--space-3);
-  min-height: 12rem;
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
 }
 
-.tower {
-  flex: 0 1 78px;
+.cta .light {
+  background: var(--bronze-light);
+  border-color: var(--bronze-light);
+  color: var(--forest-deep);
+}
+
+.cta .light:hover {
+  background: #e6d4b4;
+  border-color: #e6d4b4;
+  color: var(--forest-deep);
+}
+
+.cta .outline {
+  background: transparent;
+  border-color: rgba(238, 240, 236, 0.5);
+  color: #eef0ec;
+}
+
+.cta .outline:hover {
+  background: rgba(238, 240, 236, 0.08);
+  border-color: #eef0ec;
+}
+
+.plate {
   display: grid;
-  gap: var(--space-1);
-  color: var(--graphite);
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid rgba(214, 191, 152, 0.45);
+  padding: 10px;
+}
+
+.plateImage {
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-1) var(--space-1);
+  font-size: var(--step--1);
+  color: #c5d0cb;
+}
+
+.captionName {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: #f6f5f0;
+}
+
+.plate:hover .captionName {
+  color: var(--bronze-light);
+}
+
+/* ------------------------------------------------------------- ledger */
+
+.ledger {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.35;
+  max-width: 44ch;
+  padding: var(--space-6) 0 var(--space-5);
+}
+
+.ledger strong {
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------- listings */
+
+.projects {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+}
+
+.listing {
+  display: grid;
+  gap: var(--space-3);
+  color: inherit;
   text-decoration: none;
 }
 
-.towerName {
+.image {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--limestone);
+}
+
+.image svg {
+  transition: transform 400ms ease;
+}
+
+.listing:hover .image svg {
+  transform: scale(1.025);
+}
+
+.listingBody {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.listingHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.listingHead h3 {
+  font-size: 1.7rem;
+}
+
+.listing:hover h3 {
+  color: var(--bronze-deep);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+}
+
+.facts dt {
   font-size: var(--step--1);
+  color: var(--slate);
+}
+
+.facts dd {
+  margin: 0;
   font-weight: 600;
-  line-height: 1.2;
-  font-variation-settings: "wdth" 75;
+  font-size: var(--step-1);
+  font-variation-settings: "wdth" 88;
 }
 
-.tower:focus-visible {
-  outline-offset: 4px;
+.of {
+  font-weight: 400;
+  color: var(--slate);
+  font-size: var(--step-0);
 }
 
+/* Portfolio rows reuse these. */
 .sectionTitle {
   margin-bottom: var(--space-4);
 }
@@ -53,7 +213,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .list > li {
@@ -62,21 +222,16 @@
 
 .item {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: var(--space-4);
   align-items: center;
-  padding: var(--space-3) var(--space-2);
+  padding: var(--space-4) 0;
   color: inherit;
   text-decoration: none;
 }
 
-.item:hover {
-  color: inherit;
-  background: var(--slab);
-}
-
-.item h3 {
-  font-size: var(--step-2);
+.item:hover h3 {
+  color: var(--bronze-deep);
 }
 
 .what {
@@ -84,34 +239,64 @@
   gap: var(--space-1);
 }
 
-.facts {
+/* ---------------------------------------------------------------- how */
+
+.how {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin: 0;
+  gap: var(--space-5);
 }
 
-.facts dt {
-  font-size: var(--step--1);
-  color: var(--graphite-soft);
+.steps li {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
 }
 
-.facts dd {
-  margin: 0;
-  font-weight: 700;
-  font-size: var(--step-1);
+.steps h3 {
+  font-size: 1.45rem;
 }
 
-@media (max-width: 52rem) {
-  .hero {
+.steps p {
+  color: var(--slate);
+}
+
+.stepNo {
+  font-family: var(--serif);
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--bronze);
+}
+
+@media (max-width: 60rem) {
+  .heroFrame {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .item {
     grid-template-columns: 1fr;
   }
 
-  .item {
-    grid-template-columns: 56px minmax(0, 1fr);
-  }
-
   .facts {
-    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

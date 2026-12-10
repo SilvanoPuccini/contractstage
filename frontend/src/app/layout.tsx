@@ -1,4 +1,5 @@
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/bodoni-moda/opsz.css";
 import "./globals.css";
 
 import type { Metadata } from "next";
@@ -27,8 +28,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <footer>
             <div className="frame">
-              ContractStage runs on Cardano {config.network}
-              {config.devnet ? " (local devnet)" : ""}. tUSD is a test stablecoin with no value.
+              <span className="mark">ContractStage</span>
+              <span>
+                Construction trusts on Cardano {config.network}
+                {config.devnet ? " (local devnet)" : ""}. tUSD is a test stablecoin with no value.
+              </span>
             </div>
           </footer>
         </ChainProvider>

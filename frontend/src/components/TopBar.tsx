@@ -23,10 +23,11 @@ export function TopBar() {
     <header className="topbar">
       <div className="frame">
         <Link href="/" className="brand" aria-label="ContractStage home">
-          <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true">
-            <rect x="1" y="17" width="20" height="8" fill="#4a5257" stroke="#1e2326" strokeWidth="1.5" />
-            <rect x="1" y="9" width="20" height="8" fill="none" stroke="#2448c8" strokeWidth="1.5" strokeDasharray="4 2" />
-            <rect x="1" y="1" width="20" height="8" fill="none" stroke="#8c9290" strokeWidth="1.5" strokeDasharray="1.5 2" />
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="25" height="25" fill="none" stroke="#8f6c41" />
+            <rect x="6" y="16" width="14" height="5" fill="#1f3a35" />
+            <rect x="6" y="10" width="14" height="5" fill="#1f3a35" opacity="0.55" />
+            <rect x="6.5" y="4.5" width="13" height="4.5" fill="none" stroke="#1f3a35" strokeDasharray="2 1.5" />
           </svg>
           ContractStage
         </Link>
@@ -37,7 +38,7 @@ export function TopBar() {
             </Link>
           ))}
         </nav>
-        <span className="network">{config.devnet ? "devnet" : config.network}</span>
+        <span className="network">Cardano {config.devnet ? "devnet" : config.network}</span>
         {wallet ? (
           <button className="secondary" onClick={disconnect} title={wallet.address}>
             {wallet.name}: {short(wallet.address.replace(/^addr_test1|^addr1/, ""), 6)}
@@ -48,21 +49,7 @@ export function TopBar() {
               Connect wallet
             </button>
             {open && (
-              <div
-                role="menu"
-                style={{
-                  position: "absolute",
-                  right: 0,
-                  top: "calc(100% + 6px)",
-                  background: "#f4f5f3",
-                  border: "2px solid #1e2326",
-                  padding: "0.5rem",
-                  minWidth: "14rem",
-                  zIndex: 10,
-                  display: "grid",
-                  gap: "0.4rem",
-                }}
-              >
+              <div role="menu" className="wallet-menu">
                 {wallets.length === 0 && (
                   <p className="muted" style={{ fontSize: "0.875rem", padding: "0.25rem" }}>
                     No Cardano wallet found in this browser. Install Lace or Eternl, set it to {config.network}, and reload.
@@ -73,7 +60,6 @@ export function TopBar() {
                     key={w.id}
                     role="menuitem"
                     className="secondary"
-                    style={{ display: "flex", gap: "0.5rem", alignItems: "center", justifyContent: "flex-start" }}
                     onClick={async () => {
                       setProblem(null);
                       try {
@@ -89,7 +75,7 @@ export function TopBar() {
                     {w.name}
                   </button>
                 ))}
-                {problem && <p style={{ color: "#b42318", fontSize: "0.875rem" }}>{problem}</p>}
+                {problem && <p style={{ color: "var(--failed)", fontSize: "0.875rem" }}>{problem}</p>}
               </div>
             )}
           </div>
