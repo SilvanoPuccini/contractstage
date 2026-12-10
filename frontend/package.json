@@ -8,9 +8,13 @@
     "node": ">=22"
   },
   "scripts": {
+    "snapshot": "node scripts/snapshot-deployment.mjs",
+    "predev": "npm run --silent snapshot",
     "dev": "next dev --webpack --port 3000",
+    "prebuild": "npm run --silent snapshot",
     "build": "next build --webpack",
     "start": "next start --port 3000",
+    "pretypecheck": "npm run --silent snapshot",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },

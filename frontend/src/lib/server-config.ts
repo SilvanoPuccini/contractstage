@@ -6,6 +6,8 @@ import path from "node:path";
 import { config as loadDotenv } from "dotenv";
 import { settingsRefFor } from "contractstage-off-chain";
 
+import snapshot from "./deployment.snapshot.json";
+
 // Server-side configuration. Secrets (the Demeter key, the issuer's demo
 // mnemonic) are read here and never sent to the browser.
 //
@@ -82,6 +84,18 @@ export function deployment(): Deployment {
     for (const p of record.projects ?? []) {
       catalog[p.id] = { name: p.name, location: p.location, summary: p.summary, milestoneNames: p.milestoneNames };
     }
+  }
+  // A hosted deployment does not ship ../off-chain: use the build-time
+  // snapshot (scripts/snapshot-deployment.mjs), checked against the contract.
+  const snap = (
+    snapshot as unknown as Record<
+      string,
+      { settings: Parameters<typeof settingsRefFor>[0]; catalog: Deployment["catalog"] } | undefined
+    >
+  )[name];
+  if (settings === null && snap) {
+    settings = settingsRefFor(snap.settings, name === "mainnet" ? 1 : 0);
+    if (Object.keys(catalog).length === 0) Object.assign(catalog, snap.catalog);
   }
   return { network: name, settings, catalog };
 }

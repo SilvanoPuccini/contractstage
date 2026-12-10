@@ -6,6 +6,9 @@ const config: NextConfig = {
   reactStrictMode: true,
   // The off-chain library is a local package (file:../off-chain).
   transpilePackages: ["contractstage-off-chain"],
+  // Trace from the repository root so a hosted build ships the files the
+  // server needs from ../off-chain (its dist and node_modules).
+  outputFileTracingRoot: path.resolve(".."),
   // MeshJS reaches for Node built-ins in code paths the browser never runs.
   webpack: (webpackConfig, { isServer }) => {
     // One copy of MeshJS for the app and the off-chain library it imports.

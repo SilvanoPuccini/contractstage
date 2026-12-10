@@ -41,3 +41,5 @@ Thumbs.db
 /frontend/tsconfig.tsbuildinfo
 /frontend/AGENTS.md
 /frontend/CLAUDE.md
+/frontend/src/lib/deployment.snapshot.json
+/.build-tools/
