@@ -34,7 +34,10 @@ can be a multisig, a DAO or a smart wallet without changing this protocol.
   unit invested. Minted on `Invest`, burned on `Refund`.
 - **Stablecoin**: any native asset chosen at creation (`stable_policy`,
   `stable_name`). USDCx on mainnet; the test token `tUSD` on devnet and preprod.
-- `id = blake2b_224(cbor(seed))`, where `seed` is the UTxO consumed at creation.
+- `id = blake2b_224(seed.transaction_id ++ big_endian_2_bytes(seed.output_index))`,
+  where `seed` is the UTxO consumed at creation. A fixed byte layout (not CBOR)
+  so the off-chain code derives the same id without a CBOR encoder; both sides
+  are checked against the same test vectors.
 
 ## Global settings
 
@@ -122,6 +125,38 @@ and exactly the expected datum.
 **Pause** stops `Create`, `Invest` and `Release`. It never stops `MarkFailed`
 or `Refund`, and those two do not even read the settings: the operator cannot
 hold investors' money hostage, and a broken Settings UTxO cannot lock funds.
+
+## Test stablecoin `tusd` (devnet and preprod only)
+
+A parameterless minting policy that lets anyone mint or burn any amount of one
+asset name, `"tUSD"`. It has no value and is **not part of the protocol**: the
+`project` validator only knows the stablecoin a project names in its datum
+(`stable_policy`, `stable_name`). It exists so a demo investor can get
+"stablecoins" without a faucet. On mainnet a project names a real, regulated
+stablecoin; the off-chain library refuses to mint tUSD on mainnet.
+
+## Off-chain transactions (`off-chain/src/contract.ts`)
+
+Every builder returns an unsigned transaction. Required signatures are added
+as `required_signers` (Mesh `guard.pubKey`), so a missing co-signature is
+visible before submission (`built.missing`).
+
+| Builder | Spends | Mints | Outputs | Reference inputs | Signers | Validity |
+|---|---|---|---|---|---|---|
+| `create` | a payer UTxO (seed) | NFT `+1` (`Create`) | project UTxO: 5 ADA + NFT, initial datum | Settings | issuer | — |
+| `invest` | project (`Invest`) | shares `+amount` (`Delegate`) | project + `amount` stablecoin | Settings | investor (payer), issuer | until `raise_deadline` − 5 s |
+| `closeRaise` | project (`CloseRaise`) | — | project | — | payer | after `raise_deadline` if not funded |
+| `release` | project (`Release`) | — | project − milestone; payout `net`; treasury `fee` | Settings | developer, verifier | until the milestone deadline − 5 s |
+| `markFailed` | project (`MarkFailed`) | — | project | — | payer | after the milestone deadline |
+| `refund` | project (`Refund`) | shares `−amount` (`Delegate`) | project − refund (the refund goes to the payer's change) | — | share holder (payer) | — |
+| `close` | project (`Close`) | NFT `−1` (`Delegate`) | — | — | issuer | — |
+| `mintTestUsd` | — | tUSD `+amount` | — | — | payer | — |
+
+The devnet test (`off-chain/src/contract.integration.test.ts`) runs these with
+four separate wallets (issuer, developer, verifier, investor): a project
+completed end to end with the fee paid to the treasury, a project whose first
+milestone is missed and that is failed, refunded and closed **while the
+protocol is paused**, and an investment rejected while paused.
 
 ## Invariants
 

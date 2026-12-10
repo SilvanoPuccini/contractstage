@@ -126,3 +126,22 @@ pub fn project_id(seed: OutputReference) -> ByteArray {
     ),
   )
 }
+
+// Cross-language vectors: off-chain/src/datum.test.ts checks the same values.
+test project_id_vector_1() {
+  project_id(
+    OutputReference {
+      transaction_id: #"abababababababababababababababababababababababababababababababab",
+      output_index: 1,
+    },
+  ) == #"a027f2cb2f780f04bb32ea3167cb95f2ee0b3286a8e4e4a3b3f7f19e"
+}
+
+test project_id_vector_2() {
+  project_id(
+    OutputReference {
+      transaction_id: #"0000000000000000000000000000000000000000000000000000000000000000",
+      output_index: 258,
+    },
+  ) == #"2c3ae487e0b37e7d97a65435c3e1b7d4bce6d1d4adb4f90f57cf0385"
+}

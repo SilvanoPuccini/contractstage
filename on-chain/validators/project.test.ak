@@ -12,14 +12,14 @@ use contractstage/fixtures.{
   building_datum, developer_key, first_deadline, investor_key, issuer_key,
   new_datum, nft, out_ref, paused, payout, project_hash, project_input,
   project_output, raise_deadline, second_deadline, settings_input_with,
-  shares_value, signed_by, stable, treasury, tx_at, verifier_key, wallet_input,
+  shares_value, signed_by, stable, test_settings_policy,
+  test_settings_token_name, treasury, tx_at, verifier_key, wallet_input,
   wallet_output, with_inputs, with_mint, with_outputs, with_range, with_status,
 }
 use contractstage/types.{
   Building, Close, CloseRaise, Completed, Create, Delegate, Failed, Invest,
   MarkFailed, Milestone, ProjectDatum, Raising, Refund, Release, SpendAction,
 }
-use helpers.{test_settings_policy, test_settings_token_name}
 use project.{refund_amount}
 
 const evidence_hash =

@@ -50,14 +50,16 @@ just test-off-chain
 
 ## contracts-library (beta)
 
-The gift card is gated by a **Settings** instance from IOG's [contracts-library](https://github.com/input-output-hk/contracts-library): while its `pause_protocol` flag is `true`, no gift card can be redeemed. The Settings validator ships precompiled in `@contracts-library/meshjs`, so it isn't in `blueprint/plutus.json`. Drive it from the off-chain component, launching Settings before creating any gift card:
+ContractStage reads a **Settings** instance from IOG's [contracts-library](https://github.com/input-output-hk/contracts-library) as a reference input: the emergency pause, the platform fee for new projects and the fee treasury. The Settings validator ships precompiled in `@contracts-library/meshjs`, so it isn't in `blueprint/plutus.json`. Drive it from the off-chain component:
 
 ```bash
-just -f off-chain/Justfile settings-init          # launch Settings (unpaused); saves settings.json
-just -f off-chain/Justfile create <name> <lovelace>
-just -f off-chain/Justfile pause                  # redeeming now fails
-just -f off-chain/Justfile unpause
-just -f off-chain/Justfile redeem <create-tx-hash>
+just -f off-chain/Justfile settings-init          # launch Settings (not paused, 2 % fee); saves settings.<network>.json
+just -f off-chain/Justfile faucet 20000           # TEST-ONLY tUSD for your wallet
+just -f off-chain/Justfile create-demo            # a 10,000 tUSD project with 2 milestones
+just -f off-chain/Justfile invest <id> 10000
+just -f off-chain/Justfile close-raise <id>
+just -f off-chain/Justfile release <id> <evidence>
+just -f off-chain/Justfile pause                  # investing and releasing stop; refunds never do
 ```
 
 The library is pre-release and not audited: its behavior and script hashes may change between v0.x versions.

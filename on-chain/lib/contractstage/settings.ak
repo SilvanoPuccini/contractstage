@@ -2,7 +2,8 @@
 //// UTxO (`settings_typed`) and read as a reference input.
 ////
 //// The value is wrapped in a single field (`Constr(0, [params])`), the shape
-//// `settings_typed` requires (see `protocol_settings.ak`).
+//// the contracts-library `settings_typed` validator requires (the
+//// variant this project deploys).
 
 use cardano/address.{Address}
 use cardano/assets.{AssetName, PolicyId}

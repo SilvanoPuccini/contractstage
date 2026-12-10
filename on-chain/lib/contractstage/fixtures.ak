@@ -14,9 +14,15 @@ use contractstage/types.{
   Building, Milestone, ProjectDatum, Raising, Status, nft_name,
   project_id as derive_id, share_name,
 }
-use helpers.{test_settings_policy, test_settings_token_name}
 
 // ---------------------------------------------------------------- identities
+
+/// Policy id of the (mock) Settings NFT the tests read.
+pub const test_settings_policy =
+  #"11111111111111111111111111111111111111111111111111111111"
+
+/// Asset name of the (mock) Settings NFT.
+pub const test_settings_token_name = "settings"
 
 /// Hash of the `project` validator (= minting policy of NFT and shares).
 pub const project_hash =

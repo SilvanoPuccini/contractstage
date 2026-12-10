@@ -1,9 +1,11 @@
 # On-chain component (Aiken + contracts-library, beta)
 # Part of contractstage
 #
-# The Settings validator the gift card reads is not built here: it ships
-# precompiled in @contracts-library/meshjs. Deploy and update it from the
-# off-chain component (from the project root):
+# Validators: `project` (the ContractStage trust: project NFT, investor
+# shares and the stablecoin vault) and `tusd` (a test-only stablecoin for
+# devnet and preprod demos). The Settings validator that `project` reads is
+# not built here: it ships precompiled in @contracts-library/meshjs. Deploy and
+# update it from the off-chain component (from the project root):
 #   just -f off-chain/Justfile settings-init
 #   just -f off-chain/Justfile pause
 #   just -f off-chain/Justfile unpause
