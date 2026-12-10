@@ -79,13 +79,23 @@ export default function Home() {
                       <dd className="num">{amount(p.vault)}</dd>
                     </div>
                     <div>
-                      <dt>{d.status === "Raising" ? "Raise closes" : next ? "Next stage due" : "Stages"}</dt>
+                      <dt>
+                        {d.status === "Raising"
+                          ? "Raise closes"
+                          : d.status === "Failed"
+                            ? "Shares refunded"
+                            : next
+                              ? "Next stage due"
+                              : "Stages"}
+                      </dt>
                       <dd className="num">
                         {d.status === "Raising"
                           ? day(d.raiseDeadline)
-                          : next
-                            ? day(next.deadline)
-                            : `${d.next} of ${d.milestones.length} released`}
+                          : d.status === "Failed"
+                            ? `${amount(d.raised - d.shares)} of ${amount(d.raised)}`
+                            : next
+                              ? day(next.deadline)
+                              : `${d.next} of ${d.milestones.length} released`}
                       </dd>
                     </div>
                   </dl>

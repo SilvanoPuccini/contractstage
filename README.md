@@ -10,6 +10,8 @@ before that stage's deadline. If a stage is missed, anyone can stop the
 project, and every investor takes back their share of what is left. Nobody,
 including the platform, can move the money any other way.
 
+Pitch deck: [`docs/pitch.pdf`](docs/pitch.pdf). Security model: [`docs/SECURITY.md`](docs/SECURITY.md).
+
 Built for the Cardano DevEx Hackathon (Always True + IOG) with
 [`cardano-init`](https://github.com/input-output-hk/cardano-init) and IOG's
 [contracts-library](https://github.com/input-output-hk/contracts-library).
@@ -185,6 +187,25 @@ We read the other contracts-library modules and chose not to use them here:
 Event-triggered assets hold capital in ADA (a construction budget is in
 dollars), and Vesting releases on time alone, while a stage must be released
 on **proof** of work. The Smart wallet is the next step (see Roadmap).
+
+## Notes on the tools
+
+What we ran into with the designated tools, and how we got past it:
+
+- **cardano-init 0.6.1** generates for `preview`; the hackathon needs `preprod`
+  (one line in `.env`, but a `--network` flag would help). There is no
+  frontend role, so `just frontend` and `frontend/` are ours.
+- **contracts-library Settings** (`@contracts-library/meshjs` 0.2.0):
+  `launchParts` puts a fixed 1.5 ADA in the Settings output, too little once
+  the value holds an address. The `minUtxoLovelace` option fixes it but is not
+  shown in the template.
+- **MeshJS 2.0.1**: a parameterless blueprint script hashes differently in
+  `resolveScriptHash` than in the transaction builder (one CBOR wrap versus
+  two); `applyParamsToScript(code, [])` makes them agree. When inspecting a
+  transaction, key hashes must be read with `.value()`, not `toString()`.
+- **Yaci DevKit**: the full devnet end-to-end run takes about 4 minutes, and a
+  devnet left over from an interrupted run makes the faucet fail with a bare
+  HTTP 500.
 
 ## Repository layout
 
