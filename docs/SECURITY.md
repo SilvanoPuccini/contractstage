@@ -100,6 +100,32 @@ At most 12 milestones and fixed-size evidence keep every transaction well
 inside the limits. Tests: `create_with_too_many_milestones_fails`,
 `create_with_max_milestones_succeeds`, `release_with_oversized_evidence_fails`.
 
+## Adversarial property tests
+
+The unit tests above check one hand-picked transaction each. On top of them,
+`on-chain/validators/attacks.test.ak` holds **33 property tests** that throw
+randomly generated transactions at the validator: random projects (1 to 12
+milestones, amounts up to 10^12, any fee up to the 10 % cap, any milestone in
+progress) and a random attack size.
+
+- **26 attacks**, each of which must be rejected for every sample:
+  - release: overdraw, diverted payout, skimmed fee, missing signatures,
+    late, tampered datum, wrong status, double satisfaction (8);
+  - invest: underpaid, over-minted shares, draining the vault, over the goal,
+    without the issuer, extra mint, late, tampered datum, wrong status (9);
+  - refund: overpaid, burning fewer shares, more than outstanding, tampered
+    datum, wrong status (5);
+  - mark as failed: early, draining the vault, tampered datum (3);
+  - close the raise early (1).
+- **7 honest twins**, built from the same generators, each of which must be
+  accepted for every sample. Most attacks are an honest transaction with one
+  number moved, so a rejection always comes from the attack and never from a
+  broken fixture.
+
+`just test` runs 100 samples per property. With the refund property in
+`project.test.ak`, `aiken check -m prop_` makes 3,400 checks with no
+failures. For a deeper run: `aiken check -m prop_ --max-success 2000`.
+
 ## The issuer's co-signing desk
 
 The issuer's key authorizes three actions on-chain: `Create`, `Invest` and
