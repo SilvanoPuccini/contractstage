@@ -21,9 +21,12 @@ import { chainTime, ProtocolSettings, type SettingsDeployment } from "./settings
 const NETWORK_IDS = { preview: 0, preprod: 0, mainnet: 1 } as const;
 export type Network = keyof typeof NETWORK_IDS;
 
-// Demeter's Blockfrost-compatible API, authenticated by the key in the hostname.
-const demeterUrl = (network: Network, apiKey: string) =>
-  `https://${apiKey}.cardano-${network}.blockfrost-m1.demeter.run/api/v0`;
+// Demeter's Blockfrost-compatible API. The key travels in the `dmtr-api-key`
+// header rather than in the hostname, so it never shows up in URLs or logs
+// (Demeter accepts both).
+const demeterUrl = (network: Network) =>
+  `https://cardano-${network}.blockfrost-m1.demeter.run/api/v0`;
+export const DEMETER_KEY_HEADER = "dmtr-api-key";
 
 // How this project reaches the chain. The choice is driven entirely by the
 // shared ../.env, which is the cardano-init interface contract's connection
@@ -38,7 +41,7 @@ export type ChainProvider = BlockfrostProvider | YaciProvider;
 
 export type ProviderConfig =
   | { kind: "yaci"; url: string; adminUrl?: string }
-  | { kind: "blockfrost"; url: string };
+  | { kind: "blockfrost"; url: string; apiKey?: string };
 
 export type GiftCardEnv = {
   network: Network;
@@ -60,7 +63,7 @@ export type EnvResult =
  * Connecting to a local devnet (INDEXER_URL set): requires MNEMONIC.
  * Connecting to Demeter (INDEXER_URL absent): requires DEMETER_API_KEY and
  * MNEMONIC. CARDANO_NETWORK is optional (preview | preprod | mainnet;
- * default preview).
+ * default preview; this project uses preprod).
  */
 export function loadEnv(
   envFiles = ["../.env", ".env.local", ".env"],
@@ -87,7 +90,8 @@ export function loadEnv(
     if (!apiKey) missing.push("DEMETER_API_KEY (or start a local devnet: INDEXER_URL)");
     provider = {
       kind: "blockfrost",
-      url: demeterUrl(network in NETWORK_IDS ? network : "preview", apiKey),
+      url: demeterUrl(network in NETWORK_IDS ? network : "preview"),
+      apiKey,
     };
   }
 
@@ -114,8 +118,16 @@ export function createProvider(config: ProviderConfig): ChainProvider {
       ? new YaciProvider(config.url, config.adminUrl)
       : new YaciProvider(config.url);
   }
-  // A URL (not a project id) selects Mesh's custom-endpoint mode.
-  return new BlockfrostProvider(config.url);
+  // A URL (not a project id) selects Mesh's custom-endpoint mode, which takes
+  // no headers: add the Demeter key to the provider's HTTP client.
+  const provider = new BlockfrostProvider(config.url);
+  if (config.apiKey) {
+    const http = (provider as unknown as {
+      _axiosInstance: { defaults: { headers: { common: Record<string, string> } } };
+    })._axiosInstance;
+    http.defaults.headers.common[DEMETER_KEY_HEADER] = config.apiKey;
+  }
+  return provider;
 }
 
 /**
