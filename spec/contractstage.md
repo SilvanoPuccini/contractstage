@@ -180,5 +180,8 @@ protocol is paused**, and an investment rejected while paused.
   release a milestone that was not built. Mitigations: two signatures, evidence
   hash on-chain, deadlines with automatic failure, and the issuer's legal
   liability. Off-chain recourse is outside this protocol.
-- The issuer's KYC co-signing key lives in a backend service.
+- The issuer's KYC co-signing key lives in a backend service. Since that key
+  also authorizes `Create` and `Close`, the service must co-sign investments
+  only; its signing policy is `frontend/src/lib/issuer-policy.ts` (see
+  [`docs/SECURITY.md`](../docs/SECURITY.md)).
 - contracts-library is pre-release (v0.x) and not audited.
