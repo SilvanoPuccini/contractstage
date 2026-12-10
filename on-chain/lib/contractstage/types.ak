@@ -4,6 +4,7 @@
 //// project NFT, the stablecoin vault and min ADA, and an inline
 //// `ProjectDatum`. See `spec/contractstage.md` for the full state machine.
 
+use aiken/crypto.{blake2b_224}
 use aiken/primitive/bytearray
 use cardano/address.{Address, Credential}
 use cardano/assets.{AssetName, PolicyId}
@@ -111,4 +112,17 @@ pub fn nft_name(id: ByteArray) -> AssetName {
 /// Asset name of a project's shares.
 pub fn share_name(id: ByteArray) -> AssetName {
   bytearray.concat("S", id)
+}
+
+/// Project id: blake2b-224 of the seed output reference, written as the
+/// 32-byte transaction id followed by the output index as 2 big-endian
+/// bytes. A fixed byte layout (rather than CBOR) keeps the off-chain
+/// derivation trivial and unambiguous.
+pub fn project_id(seed: OutputReference) -> ByteArray {
+  blake2b_224(
+    bytearray.concat(
+      seed.transaction_id,
+      bytearray.from_int_big_endian(seed.output_index, 2),
+    ),
+  )
 }

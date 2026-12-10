@@ -8,8 +8,6 @@ use aiken/primitive/bytearray
 use cardano/address.{Script, VerificationKey}
 use cardano/assets.{from_lovelace, merge, negate}
 use cardano/transaction.{Input, Output, Transaction}
-use helpers.{test_settings_policy, test_settings_token_name}
-use project.{refund_amount}
 use contractstage/fixtures.{
   building_datum, developer_key, first_deadline, investor_key, issuer_key,
   new_datum, nft, out_ref, paused, payout, project_hash, project_input,
@@ -21,6 +19,8 @@ use contractstage/types.{
   Building, Close, CloseRaise, Completed, Create, Delegate, Failed, Invest,
   MarkFailed, Milestone, ProjectDatum, Raising, Refund, Release, SpendAction,
 }
+use helpers.{test_settings_policy, test_settings_token_name}
+use project.{refund_amount}
 
 const evidence_hash =
   #"e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0"

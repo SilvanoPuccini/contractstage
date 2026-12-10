@@ -2,8 +2,6 @@
 //// actors, the Settings reference input and transaction builders.
 //// Only used by tests.
 
-use aiken/cbor
-use aiken/crypto.{blake2b_224}
 use aiken/interval.{Interval}
 use cardano/address.{Address, VerificationKey}
 use cardano/assets.{Assets, from_asset, from_lovelace, merge, zero}
@@ -11,11 +9,12 @@ use cardano/transaction.{
   InlineDatum, Input, NoDatum, Output, OutputReference, Transaction, placeholder,
 }
 use contracts_library/settings/types.{SettingsDatum} as library_settings
-use helpers.{test_settings_policy, test_settings_token_name}
-use contractstage/settings.{Params, ContractStageSettings}
+use contractstage/settings.{ContractStageSettings, Params}
 use contractstage/types.{
-  Building, Milestone, ProjectDatum, Raising, Status, nft_name, share_name,
+  Building, Milestone, ProjectDatum, Raising, Status, nft_name,
+  project_id as derive_id, share_name,
 }
+use helpers.{test_settings_policy, test_settings_token_name}
 
 // ---------------------------------------------------------------- identities
 
@@ -64,7 +63,7 @@ pub fn seed() -> OutputReference {
 }
 
 pub fn project_id() -> ByteArray {
-  blake2b_224(cbor.serialise(seed()))
+  derive_id(seed())
 }
 
 pub fn nft() -> Assets {

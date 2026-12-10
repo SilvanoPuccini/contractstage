@@ -1,7 +1,5 @@
-use aiken/cbor
 use aiken/collection/dict
 use aiken/collection/list
-use aiken/crypto.{blake2b_224}
 use aiken/interval
 use aiken/primitive/bytearray
 use cardano/address.{Address, Credential, Script}
@@ -13,7 +11,7 @@ use contractstage/types.{
   Building, Close, CloseRaise, Completed, Create, Delegate, Failed, Invest,
   MarkFailed, Milestone, MintAction, ProjectDatum, Raising, Refund, Release,
   SpendAction, bps_base, evidence_length, max_fee_bps, max_milestones, nft_name,
-  share_name,
+  project_id, share_name,
 }
 
 // ContractStage: a tokenized construction trust.
@@ -230,7 +228,7 @@ fn create(
 ) -> Bool {
   let Transaction { inputs, outputs, mint, extra_signatories, withdrawals, .. }
     = tx
-  let id = blake2b_224(cbor.serialise(seed))
+  let id = project_id(seed)
   let nft = nft_name(id)
   let params = settings.read(tx, settings_policy, settings_token_name)
   // Exactly one new project output, holding only the NFT (plus ADA).
