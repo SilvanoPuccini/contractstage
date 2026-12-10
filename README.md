@@ -10,7 +10,7 @@ before that stage's deadline. If a stage is missed, anyone can stop the
 project, and every investor takes back their share of what is left. Nobody,
 including the platform, can move the money any other way.
 
-Pitch deck: [`docs/pitch.pdf`](docs/pitch.pdf). Security model: [`docs/SECURITY.md`](docs/SECURITY.md).
+Live on preprod: **https://contractstage.vercel.app**. Pitch deck: [`docs/pitch.pdf`](docs/pitch.pdf). Security model: [`docs/SECURITY.md`](docs/SECURITY.md).
 
 Built for the Cardano DevEx Hackathon (Always True + IOG) with
 [`cardano-init`](https://github.com/input-output-hk/cardano-init) and IOG's
@@ -182,6 +182,8 @@ Each release pays 98 % to the developer and the 2 % fee to the treasury in the s
 | CLI and preprod seeding script | **New** | `off-chain/src/cli.ts`, `off-chain/src/seed-demo.ts` |
 | Web app: projects, invest, release with evidence, refunds, issue, portfolio | **New** | `frontend/` |
 | Issuer co-signing desk (KYC gate) with its signing policy and tests | **New** | `frontend/src/app/api/issuer/`, `frontend/src/lib/issuer-policy.ts` |
+| 33 adversarial property tests: 26 attacks that must fail and 7 honest twins that must pass | **New** | `on-chain/validators/attacks.test.ak` |
+| Photographs and the opening film | Author's own image bank (AI-generated) | `frontend/public/`; illustrative, not the actual sites, and the site says so |
 
 We read the other contracts-library modules and chose not to use them here:
 Event-triggered assets hold capital in ADA (a construction budget is in

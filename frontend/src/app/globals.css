@@ -1,37 +1,37 @@
-/* ContractStage: the look of a development house's prospectus. Basalt green
-   ink on cool limestone, bronze for the few things that need a hand on them.
-   Hanken Grotesk sets names and headlines, firm at every size; Archivo
-   carries the figures. */
+/* ContractStage: a development house's sales suite. Night-time concrete and
+   glass for the openings, warm paper for reading, brass for the few things
+   that take a hand. Bricolage Grotesque sets the headlines large and tight;
+   Inter carries text, figures and tables. */
 
 :root {
-  --paper: #f3f4f1;
-  --limestone: #e4e4de;
-  --panel: #fbfbf9;
-  --basalt: #1b2a28;
-  --forest: #1f3a35;
-  --forest-deep: #152a26;
-  --slate: #56635f;
-  --rule: #c9cbc3;
-  --rule-strong: #1b2a28;
-  --bronze: #8f6c41;
-  --bronze-deep: #74552f;
-  --bronze-light: #d6bf98;
+  --night: #101315;
+  --night-2: #181c1f;
+  --night-line: rgba(242, 240, 235, 0.14);
+  --on-night: #f2f0eb;
+  --on-night-soft: rgba(242, 240, 235, 0.68);
 
-  --raising: #8f6c41;
+  --paper: #f4f2ee;
+  --panel: #fbfaf7;
+  --ink: #16191b;
+  --stone: #5f6366;
+  --rule: #dcd8cf;
+  --rule-strong: #16191b;
+  --brass: #a9854f;
+  --brass-deep: #84663a;
+  --brass-light: #cfae76;
+
+  --raising: #84663a;
   --building: #2c5a73;
   --completed: #3b6e53;
   --failed: #9c3b2c;
 
-  --display: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
-  --sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --sans: "Inter Variable", "Inter", system-ui, sans-serif;
 
   --step--1: 0.84rem;
   --step-0: 1rem;
-  --step-1: 1.19rem;
+  --step-1: 1.2rem;
   --step-2: 1.5rem;
-  --step-3: 2.1rem;
-  --step-4: 3rem;
-  --step-5: 4.6rem;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -39,9 +39,10 @@
   --space-4: 1.5rem;
   --space-5: 2.5rem;
   --space-6: 4rem;
-  --space-7: 6rem;
+  --space-7: 6.5rem;
   --measure: 64ch;
-  --page: 78rem;
+  --page: 84rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -53,8 +54,9 @@
 html {
   font-family: var(--sans);
   font-size: 100%;
-  color: var(--basalt);
+  color: var(--ink);
   background: var(--paper);
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
@@ -65,8 +67,7 @@ body {
   display: flex;
   flex-direction: column;
   font-size: var(--step-0);
-  line-height: 1.55;
-  font-variation-settings: "wdth" 100;
+  line-height: 1.6;
 }
 
 h1,
@@ -75,42 +76,48 @@ h3 {
   margin: 0;
   font-family: var(--display);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.022em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.2rem, 4vw, 3.35rem);
+  font-size: clamp(2.3rem, 4.6vw, 3.8rem);
 }
 
 h2 {
-  font-size: 1.75rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
 }
 
 h3 {
-  font-size: 1.2rem;
-  letter-spacing: -0.012em;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
 }
 
 p {
   margin: 0;
   max-width: var(--measure);
+  overflow-wrap: break-word;
 }
 
 a {
-  color: var(--basalt);
-  text-decoration-color: var(--bronze);
+  color: var(--ink);
+  text-decoration-color: var(--brass);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
 
 a:hover {
-  color: var(--bronze-deep);
+  color: var(--brass-deep);
 }
 
 :focus-visible {
-  outline: 2px solid var(--bronze);
+  outline: 2px solid var(--brass);
   outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
 }
 
 .num {
@@ -118,7 +125,7 @@ a:hover {
 }
 
 .muted {
-  color: var(--slate);
+  color: var(--stone);
 }
 
 .hash {
@@ -135,35 +142,57 @@ a:hover {
   padding: 0 var(--space-5);
 }
 
+/* A section that runs edge to edge, out of the page frame. */
+.bleed {
+  margin-inline: calc(50% - 50vw);
+}
+
 .topbar {
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
   position: relative;
-  z-index: 5;
+  z-index: 20;
+}
+
+/* Over a full-bleed photograph or film: glass, light type. */
+.topbar.over {
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(180deg, rgba(10, 12, 13, 0.62), rgba(10, 12, 13, 0));
+  border-bottom: 0;
+  color: var(--on-night);
 }
 
 .topbar .frame {
   display: flex;
   align-items: center;
   gap: var(--space-5);
-  min-height: 4.5rem;
+  min-height: 4.75rem;
   flex-wrap: wrap;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  color: var(--basalt);
+  gap: 0.5rem;
+  color: inherit;
   text-decoration: none;
   font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+}
+
+.brand svg {
+  color: var(--brass-deep);
+}
+
+.topbar.over .brand svg {
+  color: var(--brass-light);
 }
 
 .brand:hover {
-  color: var(--basalt);
+  color: inherit;
 }
 
 .nav {
@@ -173,29 +202,39 @@ a:hover {
 }
 
 .nav a {
-  color: var(--slate);
+  color: var(--stone);
   white-space: nowrap;
   text-decoration: none;
   font-weight: 500;
+  font-size: 0.95rem;
   padding: var(--space-1) 0;
   border-bottom: 1px solid transparent;
 }
 
-.nav a:hover {
-  color: var(--basalt);
+.topbar.over .nav a {
+  color: var(--on-night-soft);
+}
+
+.nav a:hover,
+.topbar.over .nav a:hover {
+  color: inherit;
 }
 
 .nav a[aria-current="page"] {
-  color: var(--basalt);
-  border-bottom-color: var(--bronze);
+  color: inherit;
+  border-bottom-color: var(--brass);
 }
 
 .network {
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--stone);
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
+}
+
+.topbar.over .network {
+  color: var(--on-night-soft);
 }
 
 .network::before {
@@ -203,7 +242,21 @@ a:hover {
   width: 0.5em;
   height: 0.5em;
   border-radius: 50%;
-  background: var(--completed);
+  background: #4f9a72;
+}
+
+.topbar.over button.wallet {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(242, 240, 235, 0.4);
+  color: var(--on-night);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.topbar.over button.wallet:hover:not(:disabled) {
+  background: var(--on-night);
+  border-color: var(--on-night);
+  color: var(--ink);
 }
 
 .wallet-menu {
@@ -211,11 +264,13 @@ a:hover {
   right: 0;
   top: calc(100% + 8px);
   background: var(--panel);
+  color: var(--ink);
   border: 1px solid var(--rule);
-  box-shadow: 0 18px 40px -20px rgba(21, 42, 38, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 24px 48px -24px rgba(16, 19, 21, 0.5);
   padding: var(--space-2);
   min-width: 15rem;
-  z-index: 10;
+  z-index: 30;
   display: grid;
   gap: var(--space-1);
 }
@@ -230,7 +285,7 @@ a:hover {
 
 @media (max-width: 640px) {
   .frame {
-    padding: 0 var(--space-4);
+    padding: 0 1.15rem;
   }
   .topbar .frame {
     gap: var(--space-2) var(--space-3);
@@ -247,10 +302,10 @@ a:hover {
   }
   .brand {
     margin-right: auto;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
   }
   .topbar button {
-    padding: 0.5rem 0.85rem;
+    padding: 0.5rem 0.9rem;
     font-size: 0.875rem;
   }
 }
@@ -260,11 +315,16 @@ main {
   padding: var(--space-6) 0 var(--space-7);
 }
 
+/* Pages that open on a full-bleed picture start at the very top. */
+main:has(.opening) {
+  padding-top: 0;
+}
+
 .notice {
-  border-left: 3px solid var(--bronze);
+  border-left: 3px solid var(--brass);
   background: var(--panel);
   padding: var(--space-3) var(--space-4);
-  margin-bottom: var(--space-4);
+  margin-block: var(--space-4);
 }
 
 .notice.error {
@@ -276,29 +336,57 @@ main {
 }
 
 footer {
-  background: var(--forest-deep);
-  color: #c9d2cd;
-  padding: var(--space-5) 0;
+  background: var(--night);
+  color: var(--on-night-soft);
+  padding: var(--space-6) 0 var(--space-5);
   font-size: var(--step--1);
 }
 
 footer .frame {
+  display: grid;
+  gap: var(--space-4);
+}
+
+footer .lead {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: end;
   gap: var(--space-4);
   flex-wrap: wrap;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--night-line);
+}
+
+footer .lead p {
+  font-size: var(--step-0);
+  color: var(--on-night-soft);
+  max-width: 44ch;
 }
 
 footer .mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: #f3f4f1;
+  font-weight: 600;
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+  color: var(--on-night);
+}
+
+footer .mark svg {
+  color: var(--brass-light);
+}
+
+footer .fine {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
 footer a {
-  color: #f3f4f1;
+  color: var(--on-night);
 }
 
 /* ------------------------------------------------------------ controls */
@@ -307,35 +395,42 @@ button,
 .button {
   font: inherit;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  border: 1px solid var(--forest);
-  background: var(--forest);
-  color: #f3f4f1;
-  padding: 0.7rem 1.35rem;
-  border-radius: 0;
+  font-size: 0.95rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
   cursor: pointer;
   text-decoration: none;
-  display: inline-block;
-  transition: background-color 120ms ease, color 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
 }
 
 button:hover:not(:disabled),
 .button:hover {
-  background: var(--forest-deep);
-  border-color: var(--forest-deep);
+  background: var(--brass-deep);
+  border-color: var(--brass-deep);
   color: #fff;
 }
 
 button.secondary,
 .button.secondary {
   background: transparent;
-  color: var(--basalt);
-  border-color: var(--rule-strong);
+  color: var(--ink);
+  border-color: rgba(22, 25, 27, 0.35);
 }
 
 button.secondary:hover:not(:disabled),
 .button.secondary:hover {
-  background: var(--basalt);
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--paper);
 }
 
@@ -349,7 +444,7 @@ label {
   gap: var(--space-1);
   font-weight: 500;
   font-size: var(--step--1);
-  color: var(--slate);
+  color: var(--stone);
 }
 
 input,
@@ -358,12 +453,11 @@ select {
   font: inherit;
   font-weight: 400;
   font-size: var(--step-0);
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.85rem;
   border: 1px solid var(--rule);
-  border-bottom: 1px solid var(--basalt);
-  border-radius: 0;
+  border-radius: 8px;
   background: var(--panel);
-  color: var(--basalt);
+  color: var(--ink);
   width: 100%;
 }
 
@@ -371,7 +465,8 @@ input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border-bottom: 2px solid var(--bronze);
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px rgba(169, 133, 79, 0.2);
 }
 
 textarea {
@@ -403,7 +498,6 @@ textarea {
   gap: 0.5em;
   font-weight: 600;
   font-size: var(--step--1);
-  letter-spacing: 0.01em;
 }
 
 .status::before {
@@ -428,6 +522,13 @@ textarea {
 
 .status.Failed {
   color: var(--failed);
+}
+
+/* The same status, set on a photograph: a light pill. */
+.status.chip {
+  background: rgba(251, 250, 247, 0.94);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {

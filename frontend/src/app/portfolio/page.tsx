@@ -10,7 +10,7 @@ import { amount } from "@/lib/format";
 import { useAction } from "@/lib/useAction";
 import { useBalances } from "@/lib/useBalances";
 
-import styles from "../home.module.css";
+import styles from "./portfolio.module.css";
 
 export default function Portfolio() {
   const { config, contract, wallet, projects, submit } = useChain();
@@ -80,7 +80,7 @@ export default function Portfolio() {
             const part = d.shares > 0n ? Number((shares * 10_000n) / d.shares) / 100 : 0;
             return (
               <li key={d.id}>
-                <Link href={`/projects/${d.id}`} className={styles.item} style={{ gridTemplateColumns: "minmax(0,1fr) minmax(0,1.3fr)" }}>
+                <Link href={`/projects/${d.id}`} className={styles.item}>
                   <div className={styles.what}>
                     <h3>{name}</h3>
                     <span className={`status ${d.status}`}>{d.status}</span>

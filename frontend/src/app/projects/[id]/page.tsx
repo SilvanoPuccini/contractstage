@@ -6,11 +6,12 @@ import { useEffect, useState } from "react";
 
 import { milestoneFee, type Project, refundAmount } from "contractstage-off-chain";
 
-import { Building, typologyOf } from "@/components/Building";
+import { Photo } from "@/components/Photo";
 import { ProjectActions } from "@/components/ProjectActions";
 import { StageBar } from "@/components/StageBar";
 import { useChain } from "@/lib/chain";
 import { amount, day, short, splitName, STATUS_LABEL } from "@/lib/format";
+import { mediaFor } from "@/lib/media";
 
 import styles from "./project.module.css";
 
@@ -52,32 +53,72 @@ export default function ProjectPage() {
   const names = d.milestones.map((_, i) => entry?.milestoneNames[i] ?? `Stage ${i + 1}`);
   const now = Date.now();
 
-  const typology = typologyOf(entry?.name, entry?.summary, d.id);
+  const media = mediaFor(project, entry);
   const name = splitName(entry?.name ?? `Project ${d.id.slice(0, 8)}`);
 
   return (
     <article className={styles.page}>
-      <Link href="/" className={styles.back}>
-        All projects
-      </Link>
-      <header className={styles.head}>
-        <div className={styles.title}>
+      <header className={`bleed opening ${styles.opening}`}>
+        <Photo
+          className={styles.cover}
+          shot={media.cover}
+          muted={media.muted}
+          sizes="100vw"
+          priority
+        />
+        <div className={styles.veil} aria-hidden="true" />
+        <div className={`frame ${styles.openingText}`}>
+          <Link href="/#projects" className={styles.back}>
+            All projects
+          </Link>
+          <span className={`status chip ${d.status}`}>{STATUS_LABEL[d.status]}</span>
           <h1>{name.title}</h1>
           <p className={styles.kind}>
-            {[name.kind, entry?.location ?? "Location not published by the issuer"].filter(Boolean).join(", ")}
+            {[name.kind, entry?.location ?? "Location not published by the issuer"].filter(Boolean).join(" in ")}
           </p>
         </div>
-        <span className={`status ${d.status}`}>{STATUS_LABEL[d.status]}</span>
       </header>
 
       <div className={styles.body}>
         <div className={styles.main}>
-          <div className={styles.render}>
-            <Building project={project} typology={typology} />
-          </div>
           {entry?.summary && <p className={styles.summary}>{entry.summary}</p>}
 
-          <section className={styles.stagesSection} aria-labelledby="stages">
+          {media.gallery.length > 0 && (
+            <section aria-labelledby="gallery" className={styles.section}>
+              <h2 id="gallery">{media.muted ? "Where the works stopped" : d.status === "Completed" ? "As delivered" : "When it is finished"}</h2>
+              <div className={styles.gallery}>
+                <Photo shot={media.gallery[0]!} muted={media.muted} sizes="(min-width: 1100px) 52rem, 100vw" />
+                {media.gallery.length > 1 && (
+                  <div
+                    className={styles.rest}
+                    style={{ gridTemplateColumns: `repeat(${(media.gallery.length - 1) % 3 === 0 ? 3 : Math.min(2, media.gallery.length - 1)}, minmax(0, 1fr))` }}
+                  >
+                    {media.gallery.slice(1).map((s) => (
+                      <Photo key={s.src} shot={s} muted={media.muted} sizes="(min-width: 1100px) 26rem, 50vw" />
+                    ))}
+                  </div>
+                )}
+              </div>
+              <p className={styles.note}>Images are illustrative, not photographs of this site.</p>
+            </section>
+          )}
+
+          {media.site.length > 0 && (
+            <section aria-labelledby="site" className={styles.section}>
+              <h2 id="site">On site</h2>
+              <p className="muted">
+                {names[d.next] ?? "The next stage"} is under way. It is paid only when the developer and the inspector
+                both sign that it is done, before {d.milestones[d.next] ? day(d.milestones[d.next]!.deadline) : "its deadline"}.
+              </p>
+              <div className={styles.site}>
+                {media.site.slice(0, 2).map((s) => (
+                  <Photo key={s.src} shot={s} sizes="(min-width: 1100px) 26rem, 50vw" />
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className={styles.section} aria-labelledby="stages">
             <h2 id="stages">Stages</h2>
             <StageBar project={project} names={names} />
             <ol className={styles.stages}>
