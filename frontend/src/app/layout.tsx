@@ -1,5 +1,5 @@
 import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/bodoni-moda/opsz.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
 import "./globals.css";
 
 import type { Metadata } from "next";

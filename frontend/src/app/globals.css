@@ -1,7 +1,7 @@
 /* ContractStage: the look of a development house's prospectus. Basalt green
    ink on cool limestone, bronze for the few things that need a hand on them.
-   Bodoni Moda sets names and headlines like a brochure; Archivo carries the
-   numbers and the interface. */
+   Hanken Grotesk sets names and headlines, firm at every size; Archivo
+   carries the figures. */
 
 :root {
   --paper: #f3f4f1;
@@ -22,7 +22,7 @@
   --completed: #3b6e53;
   --failed: #9c3b2c;
 
-  --serif: "Bodoni Moda Variable", "Bodoni Moda", "Didot", Georgia, serif;
+  --display: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
   --sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
 
   --step--1: 0.84rem;
@@ -73,23 +73,23 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.012em;
-  font-optical-sizing: auto;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
 }
 
 h1 {
-  font-size: clamp(2.6rem, 5.4vw, var(--step-5));
+  font-size: clamp(2.2rem, 4vw, 3.35rem);
 }
 
 h2 {
-  font-size: var(--step-3);
+  font-size: 1.75rem;
 }
 
 h3 {
-  font-size: var(--step-2);
+  font-size: 1.2rem;
+  letter-spacing: -0.012em;
 }
 
 p {
@@ -156,10 +156,10 @@ a:hover {
   gap: 0.6rem;
   color: var(--basalt);
   text-decoration: none;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.55rem;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
 }
 
 .brand:hover {
@@ -247,7 +247,7 @@ a:hover {
   }
   .brand {
     margin-right: auto;
-    font-size: 1.3rem;
+    font-size: 1.15rem;
   }
   .topbar button {
     padding: 0.5rem 0.85rem;
@@ -291,8 +291,9 @@ footer .frame {
 }
 
 footer .mark {
-  font-family: var(--serif);
-  font-size: 1.25rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.1rem;
   color: #f3f4f1;
 }
 
@@ -396,6 +397,7 @@ textarea {
 /* ------------------------------------------------------------ status */
 
 .status {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 0.5em;

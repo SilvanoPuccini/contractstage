@@ -65,18 +65,30 @@ export default function Home() {
       {error && <p className="notice error">{error}</p>}
 
       {projects !== null && list.length > 0 && (
-        <p className={styles.ledger}>
-          Right now <strong className="num">{list.length} projects</strong> hold{" "}
-          <strong className="num">{amount(held)} tUSD</strong> in trust on Cardano {config.network}.{" "}
-          <strong className="num">{paidStages} stages</strong> have been paid, each one signed by its developer and its
-          inspector.
-        </p>
+        <dl className={styles.kpis} aria-label={`ContractStage on Cardano ${config.network}`}>
+          <div>
+            <dt>Projects</dt>
+            <dd className="num">{list.length}</dd>
+          </div>
+          <div>
+            <dt>Held in trust</dt>
+            <dd className="num">{amount(held)} tUSD</dd>
+          </div>
+          <div>
+            <dt>Stages paid after inspection</dt>
+            <dd className="num">{paidStages}</dd>
+          </div>
+          <div>
+            <dt>Network</dt>
+            <dd>Cardano {config.network}</dd>
+          </div>
+        </dl>
       )}
 
       <section aria-labelledby="projects" className={styles.projects}>
         <div className={styles.sectionHead}>
           <h2 id="projects">Projects</h2>
-          <p className="muted">Each building is drawn in the state its trust is in on the chain, read live.</p>
+          <p className="muted">Live from the chain. Each drawing shows how far the building has got.</p>
         </div>
 
         {projects === null && !error && <p className="muted">Reading the chain…</p>}
@@ -99,12 +111,16 @@ export default function Home() {
                   </div>
                   <div className={styles.listingBody}>
                     <div className={styles.listingHead}>
-                      <h3>{splitName(nameOf(p)).title}</h3>
+                      <div>
+                        <h3>{splitName(nameOf(p)).title}</h3>
+                        <p className="muted">
+                          {[splitName(nameOf(p)).kind, entry?.location ?? "Location not published"]
+                            .filter(Boolean)
+                            .join(", ")}
+                        </p>
+                      </div>
                       <span className={`status ${d.status}`}>{STATUS_LABEL[d.status]}</span>
                     </div>
-                    <p className="muted">
-                      {[splitName(nameOf(p)).kind, entry?.location ?? "Location not published"].filter(Boolean).join(", ")}
-                    </p>
                     <StageBar project={p} names={entry?.milestoneNames} />
                     <dl className={styles.facts}>
                       <div>

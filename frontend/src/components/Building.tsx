@@ -34,16 +34,13 @@ type Props = {
 };
 
 const W = 800;
-const H = 500;
+const H = 480;
 const GROUND = 456;
 
 const C = {
-  skyTop: "#b9c9d0",
-  skyLow: "#e9ece8",
-  city: "#cfd7d6",
-  sidewalk: "#d6d3ca",
-  curb: "#a9a69c",
-  street: "#4b5452",
+  skyTop: "#d3dcdf",
+  skyLow: "#eef0ec",
+  city: "#dde2e0",
   stone: "#e7e2d7",
   stoneShade: "#d3ccbe",
   stoneDark: "#bdb4a3",
@@ -57,13 +54,13 @@ const C = {
   concreteDark: "#aaa59a",
   void: "#4d5557",
   scaffold: "#94876d",
-  crane: "#c9a03e",
+  crane: "#c4a55c",
   craneLine: "#6a5626",
   ghost: "#26403b",
   hoarding: "#23403a",
   stopped: "#80857f",
-  leafDark: "#3d5a4b",
-  leafLight: "#5f7f69",
+  leafDark: "#6f8478",
+  leafLight: "#8a9c90",
   trunk: "#5b4a3a",
   roof: "#3b4546",
 };
@@ -160,7 +157,7 @@ export function Building({ project, typology, title, className }: Props) {
   // Two layers of distant city, the far one paler.
   const city: ReactElement[] = [];
   [
-    { fill: "#d9dfdd", min: 90, spread: 150, key: "far" },
+    { fill: "#e4e8e6", min: 90, spread: 150, key: "far" },
     { fill: C.city, min: 30, spread: 100, key: "near" },
   ].forEach((layer) => {
     let x = -10;
@@ -266,7 +263,7 @@ export function Building({ project, typology, title, className }: Props) {
     if (typology === "townhouses") {
       const units = spec.units!;
       const uw = spec.width / units;
-      const tones = ["#b98068", "#cbbca5", "#8f9b93", "#b9a58a"];
+      const tones = ["#c9b3a2", "#d8cfbf", "#b7bfb9", "#cfc3b0"];
       for (let u = 0; u < units; u++) {
         const ux = left + u * uw;
         parts.push(<rect key={`u${u}`} x={ux} y={y} width={uw} height={h} fill={tones[u % tones.length]} />);
@@ -484,17 +481,12 @@ export function Building({ project, typology, title, className }: Props) {
           <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.16" />
           <stop offset="0.62" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
-        <radialGradient id={`sun${uid}`} cx="0.18" cy="0.12" r="0.6">
-          <stop offset="0" stopColor="#fbf3e2" stopOpacity="0.85" />
-          <stop offset="1" stopColor="#fbf3e2" stopOpacity="0" />
-        </radialGradient>
         <clipPath id={ids.clip}>
           <rect x={left} y={buildingTop} width={spec.width} height={GROUND - buildingTop} />
         </clipPath>
       </defs>
 
       <rect width={W} height={H} fill={`url(#${ids.sky})`} />
-      <rect width={W} height={H} fill={`url(#sun${uid})`} />
       <g opacity={0.75}>{city}</g>
 
       {/* Sun shadow cast to the right. */}
@@ -521,12 +513,8 @@ export function Building({ project, typology, title, className }: Props) {
       )}
       {scaffold}
 
-      <rect x={0} y={GROUND} width={W} height={12} fill={C.sidewalk} />
-      <rect x={0} y={GROUND + 12} width={W} height={2} fill={C.curb} />
-      <rect x={0} y={GROUND + 14} width={W} height={H - GROUND - 14} fill={C.street} />
-      {Array.from({ length: 12 }, (_, k) => (
-        <rect key={`lane${k}`} x={k * 72 + 10} y={GROUND + 28} width={36} height={2} fill="#c9c6bb" opacity={0.45} />
-      ))}
+      <rect x={0} y={GROUND} width={W} height={H - GROUND} fill="#e3e2db" />
+      <rect x={0} y={GROUND} width={W} height={1.5} fill={C.frame} opacity={0.55} />
 
       {trees}
       {hoarding}
