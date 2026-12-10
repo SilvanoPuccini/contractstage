@@ -119,7 +119,10 @@ project address" would let an attacker create a project in the issuer's name.
 
 and the investor's address passes KYC (`KYC_ALLOWLIST`, or every address on a
 test network). Tests: `frontend/src/lib/issuer-policy.test.ts`, including a
-forged `Create` and a `Close`.
+forged `Create` and a `Close`, and `frontend/src/lib/issuer-shape.test.ts`,
+which reads a real preprod investment made from the web app. A forged `Create`
+naming the desk's key as issuer was also sent to the running desk on preprod:
+it refused with "An investment spends exactly one project".
 
 The desk returns a witness only; it never builds, submits or pays for a
 transaction. In production it runs in the issuer's own infrastructure behind

@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 
-import { BlockfrostProvider, core, deserializeAddress, MeshWallet } from "@meshsdk/core";
+import { BlockfrostProvider, deserializeAddress, MeshWallet } from "@meshsdk/core";
 import { ContractStage } from "contractstage-off-chain";
 
 import { refusal } from "@/lib/issuer-policy";
+import { txShape } from "@/lib/issuer-shape";
 import { deployment, issuerEnabled, network, upstream } from "@/lib/server-config";
 
 // The issuer's co-signing desk (simulated KYC). In production the regulated
@@ -74,56 +75,17 @@ export async function POST(request: Request) {
   const contract = new ContractStage({ provider, network: network(), settings });
   const { wallet, keyHash } = await issuer();
 
-  let tx: ReturnType<typeof core.deserializeTx>;
+  let shape;
   try {
-    tx = core.deserializeTx(txHex);
-  } catch {
-    return NextResponse.json({ error: "Not a transaction." }, { status: 400 });
+    shape = await txShape(txHex, async (hash, index) => (await provider.fetchUTxOs(hash, index))[0]?.output.address);
+  } catch (e) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : "Not a transaction." }, { status: 400 });
   }
-  const txBody = tx.body();
-
-  const keyHashOf = (address: string): string | null => {
-    try {
-      return deserializeAddress(address).pubKeyHash || null;
-    } catch {
-      return null;
-    }
-  };
-  const resolve = async (input: { transactionId(): unknown; index(): bigint }) => {
-    const found = await provider.fetchUTxOs(String(input.transactionId()), Number(input.index()));
-    return found[0]?.output.address;
-  };
-  const inputAddresses: string[] = [];
-  const spentKeyHashes: (string | null)[] = [];
-  for (const input of txBody.inputs().values()) {
-    const address = await resolve(input);
-    if (address === undefined) return NextResponse.json({ error: "An input could not be resolved." }, { status: 400 });
-    inputAddresses.push(address);
-    spentKeyHashes.push(keyHashOf(address));
-  }
-  for (const input of txBody.collateral()?.values() ?? []) {
-    const address = await resolve(input);
-    if (address === undefined) return NextResponse.json({ error: "An input could not be resolved." }, { status: 400 });
-    spentKeyHashes.push(keyHashOf(address));
-  }
-  const mint = [...(txBody.mint()?.entries() ?? [])].map(([assetId, quantity]) => ({
-    policyId: String(assetId).slice(0, 56),
-    assetName: String(assetId).slice(56),
-    quantity,
-  }));
-
-  const reason = refusal(
-    {
-      requiredSigners: (txBody.requiredSigners()?.values() ?? []).map((k) => k.toString()),
-      spentKeyHashes,
-      inputAddresses,
-      outputAddresses: txBody.outputs().map((o) => o.address().toBech32()),
-      mint,
-      withdrawals: txBody.withdrawals()?.size ?? 0,
-      certificates: txBody.certs()?.size() ?? 0,
-    },
-    { issuerKeyHash: keyHash, projectAddress: contract.address, projectPolicyId: contract.policyId },
-  );
+  const reason = refusal(shape, {
+    issuerKeyHash: keyHash,
+    projectAddress: contract.address,
+    projectPolicyId: contract.policyId,
+  });
   if (reason !== null) return NextResponse.json({ error: reason }, { status: 400 });
 
   const witness = await wallet.signTxWitnesses(txHex, [keyHash]);
