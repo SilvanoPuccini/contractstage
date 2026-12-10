@@ -1,0 +1,326 @@
+/* ContractStage: a construction site's palette and one variable family,
+   Archivo, whose width axis does the expressive work (condensed headlines
+   like site signage, normal-width text). */
+
+:root {
+  --concrete: #d7d9d6;
+  --slab: #f4f5f3;
+  --graphite: #1e2326;
+  --graphite-soft: #4a5257;
+  --rule: #b9bdb9;
+  --ink: #2448c8;
+  --ink-deep: #1a3496;
+  --verified: #2e7a4f;
+  --raising: #c98a00;
+  --closed: #b42318;
+
+  --font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --step--1: 0.833rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.44rem;
+  --step-3: 2.074rem;
+  --step-4: 2.986rem;
+  --step-5: 4.3rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --measure: 68ch;
+  --page: 76rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 100%;
+  color: var(--graphite);
+  background: var(--concrete);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--step-0);
+  line-height: 1.5;
+  font-variation-settings: "wdth" 100;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(var(--step-4), 6vw, var(--step-5));
+}
+
+h2 {
+  font-size: var(--step-3);
+}
+
+h3 {
+  font-size: var(--step-2);
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ink-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--graphite-soft);
+}
+
+.hash {
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+  font-size: var(--step--1);
+}
+
+/* ------------------------------------------------------------ frame */
+
+.frame {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.topbar {
+  border-bottom: 2px solid var(--graphite);
+  background: var(--slab);
+}
+
+.topbar .frame {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 4rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--graphite);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: var(--step-2);
+  font-variation-settings: "wdth" 62;
+}
+
+.brand:hover {
+  color: var(--graphite);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-4);
+  flex: 1;
+}
+
+.nav a {
+  color: var(--graphite);
+  text-decoration: none;
+  font-weight: 600;
+  padding: var(--space-1) 0;
+  border-bottom: 3px solid transparent;
+}
+
+.nav a[aria-current="page"] {
+  border-bottom-color: var(--ink);
+}
+
+.network {
+  font-size: var(--step--1);
+  color: var(--graphite-soft);
+}
+
+main {
+  flex: 1;
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+.notice {
+  border-left: 4px solid var(--raising);
+  background: var(--slab);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.notice.error {
+  border-left-color: var(--closed);
+}
+
+.notice.ok {
+  border-left-color: var(--verified);
+}
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding: var(--space-4) 0;
+  font-size: var(--step--1);
+  color: var(--graphite-soft);
+}
+
+/* ------------------------------------------------------------ controls */
+
+button,
+.button {
+  font: inherit;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  padding: 0.55rem 1.1rem;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover:not(:disabled) {
+  background: var(--ink-deep);
+  border-color: var(--ink-deep);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+button.secondary:hover:not(:disabled) {
+  background: var(--slab);
+  color: var(--ink-deep);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+label {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  font-weight: 400;
+  font-size: var(--step-0);
+  padding: 0.5rem 0.6rem;
+  border: 1.5px solid var(--graphite-soft);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--graphite);
+  width: 100%;
+}
+
+textarea {
+  min-height: 6rem;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.row > label {
+  flex: 1 1 10rem;
+}
+
+/* ------------------------------------------------------------ status */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 700;
+}
+
+.status::before {
+  content: "";
+  width: 0.7em;
+  height: 0.7em;
+  background: currentColor;
+}
+
+.status.Raising {
+  color: var(--raising);
+}
+
+.status.Building {
+  color: var(--ink);
+}
+
+.status.Completed {
+  color: var(--verified);
+}
+
+.status.Failed {
+  color: var(--closed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
