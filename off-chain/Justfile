@@ -58,6 +58,12 @@ faucet amount="20000": _install
 create-demo raise="10" m1="30" m2="30": _install
     npx tsx src/cli.ts create-demo {{raise}} {{m1}} {{m2}}
 
+# Seed this network with demo projects, one per state (raising, building,
+# completed, failed and refunded), using accounts 0..3 of MNEMONIC as issuer,
+# developer, verifier and investor. Records deployments/<network>.json.
+seed-demo: _install
+    npx tsx src/seed-demo.ts
+
 # List the live projects.
 projects: _install
     npx tsx src/cli.ts projects

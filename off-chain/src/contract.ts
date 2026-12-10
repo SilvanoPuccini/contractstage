@@ -189,6 +189,12 @@ export type ContractStageInput = {
    * the latest block's time from the provider.
    */
   now?: () => Promise<number>;
+  /**
+   * How long transactions stay valid (ms), when no deadline bounds them
+   * sooner. Default `TX_TTL_MS`. Raise it when a second party co-signs later,
+   * e.g. a verifier signing a release from another wallet.
+   */
+  ttlMs?: number;
 };
 
 /** A required signature, when the credential is a key. */
@@ -214,12 +220,14 @@ export class ContractStage {
   readonly tusdPolicyId: string;
   private readonly builder: TxBuilder;
   private readonly now: () => Promise<number>;
+  private readonly ttlMs: number;
 
   constructor(input: ContractStageInput) {
     this.provider = input.provider;
     this.settings = input.settings;
     this.networkId = networkConfig(input.network).networkId;
     this.builder = new TxBuilder({ network: input.network, provider: input.provider });
+    this.ttlMs = input.ttlMs ?? TX_TTL_MS;
     this.now =
       input.now ??
       (async () => {
@@ -334,7 +342,7 @@ export class ContractStage {
   /** A validity range from the chain's now until before `deadline`. */
   private async before(deadline: number) {
     const now = await this.now();
-    const until = Math.min(now + TX_TTL_MS, deadline - DEADLINE_MARGIN_MS);
+    const until = Math.min(now + this.ttlMs, deadline - DEADLINE_MARGIN_MS);
     if (until <= now) throw new Error("The deadline has passed (or is too close)");
     return validity({ from: now, until, label: "window" });
   }
@@ -343,7 +351,7 @@ export class ContractStage {
   private async after(deadline: number) {
     const now = await this.now();
     if (now <= deadline) throw new Error("The deadline has not passed yet");
-    return validity({ from: now, until: now + TX_TTL_MS, label: "window" });
+    return validity({ from: now, until: now + this.ttlMs, label: "window" });
   }
 
   // ------------------------------------------------------------- transactions

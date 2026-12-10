@@ -1,0 +1,97 @@
+{
+  "network": "preprod",
+  "seededAt": "2026-12-10T20:03:48.538Z",
+  "settings": {
+    "policyId": "acb27987e751f93f7432195cdc1539d03a9901695364204e0db08a9b",
+    "tokenName": "73657474696e6773",
+    "address": "addr_test1wzkty7v8uaglj0m5xgv4ehq488gr4xgpd9fkggzwpkcg4xc5hexpt",
+    "deployment": {
+      "seedUtxo": {
+        "txHash": "6fa273f7c29f5350e8b18f661fc137f58b663c249d3f7b8b73a2a6a7091e410d",
+        "outputIndex": 0
+      },
+      "authKeyHash": "0c1e8baaf6bd260d98ddf523dcde70d9ae3af755a93838ea8e315925",
+      "applyDelay": 0
+    }
+  },
+  "project": {
+    "scriptHash": "809469496d39b73557cf8e1594313f002447072ea7fb22ae0633024f",
+    "policyId": "809469496d39b73557cf8e1594313f002447072ea7fb22ae0633024f",
+    "address": "addr_test1wzqfg62fd5umwd2he78pt9p38uqzg3c896nlkg4wqcesyncqkf78p"
+  },
+  "tusd": {
+    "policyId": "ae1eb19a032bf06305436df438d6fc440f6a9c005f52bb7ed335d74e",
+    "assetName": "74555344",
+    "unit": "ae1eb19a032bf06305436df438d6fc440f6a9c005f52bb7ed335d74e74555344"
+  },
+  "roles": {
+    "issuer": "addr_test1qqxpaza2767jvrvcmh6j8hx7wrv6uwhh2k5nsw823cc4jfvzzfga3q882v7rx92k00mrvxep4gcpw73fprzzzqyunkzsdtepre",
+    "developer": "addr_test1qr2e3zlxfqvefyqn3337etezfafhplrr048rhsczdc70hkg2awvut858nun8lz4mke5wq63nzeghqxcp8k8dps5n08ds25ahgz",
+    "verifier": "addr_test1qqu23024u0t9p76pammgtvk2rv7rvtfaptrfn3k57f72sc45vrw55rnrae2v4sz9nf9n08lt685ppkdrzxuxmhhhkdas7nezzg",
+    "investor": "addr_test1qqvswdjkz4a7nwdleu9rv488atkmw6zh35ue23fpwq4y0yqe87xh9pufwjr90nl67jeu9x7plvg3e6ml2p2jtzfyk7uqqdzwuy"
+  },
+  "projects": [
+    {
+      "id": "5ac9fb8680afd4ab853945eb56eedecfe272529f69d037fd0d7c54ba",
+      "name": "Altos del Río — Tower B",
+      "location": "Rosario, Santa Fe",
+      "summary": "24 apartments on the Paraná riverfront. Raising for structure and envelope.",
+      "milestoneNames": [
+        "Foundations",
+        "Structure",
+        "Envelope and finishes"
+      ]
+    },
+    {
+      "id": "4774528a038896e811204ce76fbaf8a13aaba88712afcdff9d60dacd",
+      "name": "Casa Nogal — 8 townhouses",
+      "location": "Córdoba, Córdoba",
+      "summary": "Eight two-storey townhouses. Foundations certified; structure in progress.",
+      "milestoneNames": [
+        "Foundations",
+        "Structure",
+        "Finishes"
+      ]
+    },
+    {
+      "id": "2f4ae85395bf51a34fd988d5e83892b23c6671bb57b355331fa5fb33",
+      "name": "Patio Palermo — Retrofit",
+      "location": "Buenos Aires, CABA",
+      "summary": "Retrofit of a 1940s building into 6 lofts. Delivered.",
+      "milestoneNames": [
+        "Demolition and structure",
+        "Finishes and delivery"
+      ]
+    },
+    {
+      "id": "6a2696584071fb033558e97ee58ce0ed251d705c81bf95b489d70227",
+      "name": "Mirador Sur — Phase 1",
+      "location": "Mendoza, Mendoza",
+      "summary": "Missed its first milestone: the project failed and investors are refunded pro rata.",
+      "milestoneNames": [
+        "Foundations",
+        "Structure"
+      ]
+    }
+  ],
+  "transactions": {
+    "fund roles": "76b9d44c0d978409e9382d7067e5b7537606fc8c973b043d0a355afdc3879fae",
+    "mint tUSD": "1b10ab1a85c4ac93cfbf5c079408deaeff582952011e3631ddacad3d2779b502",
+    "raising: create": "e7ea92f4bfacfc3c4894695275615c4329151641fb84fbfb036d0b717bc03055",
+    "raising: invest 42500": "ab74f3cfe7dd713465d8b503fd8cb602277b67ff7a216e9a50537033333ea2dc",
+    "building: create": "1fd5290cd13e82b7432e397cb8ee187e3077942b7cf066bd390cdb3f60d9df20",
+    "building: invest 60000": "4187f2411876f53651f3abddbe624e40fecd99b22e15f004976cd8914efe93d6",
+    "building: close raise": "80f5bfdd789b380242c6dff33e0f7c7555ed0c78d0b2f09942dfdaec9f1f2226",
+    "building: release 1": "be3daa0de616a2a99dabe56df0cac1fb96ea7f4f462d71c0ed2523efe4884a3a",
+    "completed: create": "ba25e6673a5d7b649aa1a5165c3b6b70828470c3f1806cb65248509de964d3a1",
+    "completed: invest 30000": "936811c7fbb8cd85e0bcc110d3be9dd4d3fd36379828b4b518288eb2916f6d8e",
+    "completed: close raise": "c23df456dd19abd74824e4a502bab1e2a8e9add31e25022073b737035cb0d933",
+    "completed: release 1": "58e1ee7690f3add818c12cba5bce65e00dc9fe23506e1899ef776a8f5538fe7b",
+    "completed: release 2": "bffb815d47d1ff461367a2038559df47354bd97dd90342d0c6af452dd3993270",
+    "failed: create": "7de2021256b2d6f258b0418dc44f6689549b95a37c6ef41d34e7aeae679ff183",
+    "failed: invest 25000": "7a0e851b36a2d259906560a54f9cc35b37613636825af8d1024ef43f26b6ab79",
+    "failed: close raise": "4c501265e51e5779b6600c55a42c68cd45cf2856784b8b92e345ac89cf80de3c",
+    "failed: mark failed": "e24a45bdb33801bcda967599719afa65116154c971efce2d517163ab685035c3",
+    "failed: refund 10000": "f232a1df300da157e4df112cf165b0d13dce0e1fa1b7e5e8149040911543a137"
+  }
+}
