@@ -10,7 +10,7 @@ before that stage's deadline. If a stage is missed, anyone can stop the
 project, and every investor takes back their share of what is left. Nobody,
 including the platform, can move the money any other way.
 
-Live on preprod: **https://contractstage.vercel.app**. Pitch deck: [`docs/pitch.pdf`](docs/pitch.pdf). Security model: [`docs/SECURITY.md`](docs/SECURITY.md).
+Live on preprod: **https://contractstage.vercel.app**. Pitch deck: [`docs/pitch.pdf`](docs/pitch.pdf) (Spanish: [`docs/pitch-es.pdf`](docs/pitch-es.pdf)). Security model: [`docs/SECURITY.md`](docs/SECURITY.md).
 
 **Status at submission (13 Dec 2026):** complete on preprod. The validator
 covers the whole life of a project (raise, stage releases, failure, refunds,
