@@ -675,3 +675,18 @@ footer .legal-links a:hover {
     margin-top: var(--space-4);
   }
 }
+
+/* Text written twice: in full on wider screens, shorter on a phone so the
+   picture behind it stays visible. */
+.phone-only {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .wide-only {
+    display: none;
+  }
+  .phone-only {
+    display: inline;
+  }
+}

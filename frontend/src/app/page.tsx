@@ -58,8 +58,11 @@ export default function Home() {
         <div className={styles.heroFoot}>
           <div className={styles.pitch}>
             <p className={styles.lede}>
-              <Name /> lets you invest in real-estate projects whose money waits in a trust on Cardano and reaches the
-              site only after an independent inspector signs off each stage.
+              <span className="wide-only">
+                <Name /> lets you invest in real-estate projects whose money waits in a trust on Cardano and reaches
+                the site only after an independent inspector signs off each stage.
+              </span>
+              <span className="phone-only">Your money waits in a trust on Cardano until each stage is inspected.</span>
             </p>
             <div className={styles.cta}>
               <Link className="button" href="/projects">

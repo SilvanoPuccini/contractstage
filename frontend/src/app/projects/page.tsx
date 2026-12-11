@@ -42,8 +42,11 @@ export default function Projects() {
           </h1>
           <div className={styles.heroFoot}>
             <p>
-              Each project is its own trust. The figures on this page are read from it right now: what has been raised,
-              what has been paid to the site, and what is still waiting for the next inspection.
+              <span className="wide-only">
+                Each project is its own trust. The figures on this page are read from it right now: what has been
+                raised, what has been paid to the site, and what is still waiting for the next inspection.
+              </span>
+              <span className="phone-only">Each project is its own trust, read live from Cardano.</span>
             </p>
             {list.length > 0 && (
               <dl className={styles.figures}>
