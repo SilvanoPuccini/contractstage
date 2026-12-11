@@ -19,10 +19,18 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+// Browser page translators replace text nodes behind React's back; when React
+// later removes or inserts next to one of them, the DOM call throws and the whole
+// page goes blank. Ignore those two calls when the node has already moved.
+const TRANSLATOR_GUARD = `(function(){if(typeof Node!=="function")return;var r=Node.prototype.removeChild;Node.prototype.removeChild=function(c){if(c.parentNode!==this)return c;return r.apply(this,arguments)};var i=Node.prototype.insertBefore;Node.prototype.insertBefore=function(n,ref){if(ref&&ref.parentNode!==this)return n;return i.apply(this,arguments)}})();`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   const config = publicConfig();
   return (
     <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: TRANSLATOR_GUARD }} />
+      </head>
       <body>
         <ChainProvider config={config}>
           <TopBar />

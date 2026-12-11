@@ -285,7 +285,7 @@ export function ProjectActions({ project, names }: { project: Project; names: st
   const roles = [isIssuer && "issuer", isDeveloper && "developer", isVerifier && "verifier", shares > 0n && "investor"].filter(Boolean);
 
   return (
-    <div className={styles.stack}>
+    <div className={`${styles.stack} notranslate`} translate="no">
       <p className={styles.hint}>
         Connected as {short(wallet.keyHash)}
         {roles.length > 0 ? `: ${roles.join(", ")} of this project.` : "."}
