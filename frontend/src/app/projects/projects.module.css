@@ -104,6 +104,17 @@
 }
 
 @media (max-width: 640px) {
+  /* On a phone the photograph gets the room; the panels carry the figures. */
+  .heroFoot {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .heroFoot .figures {
+    display: none;
+  }
+  .heroFoot p {
+    font-size: 0.95rem;
+  }
   .figures {
     gap: var(--space-4);
   }

@@ -110,8 +110,11 @@
   border-bottom: 1px solid var(--rule);
 }
 
-/* The next section's rule closes the list: no second line above it. */
-.reasons li:last-child {
+/* The next section's rule (or the footer's) closes these lists: no second
+   line above it. */
+.reasons li:last-child,
+.steps li:last-child,
+.questions details:last-child {
   border-bottom: 0;
 }
 
@@ -329,6 +332,13 @@
   align-items: start;
 }
 
+/* The questions follow the developers' photograph, which already closes the
+   section above, and the footer's rule closes them. */
+.section:global(#faq) {
+  border-top: 0;
+  padding-bottom: var(--space-6);
+}
+
 .faqHead {
   display: grid;
   gap: var(--space-4);
@@ -451,7 +461,7 @@
   max-width: 14ch;
 }
 
-.closingText p {
+.closingText p:not(:global(.label)) {
   max-width: 50ch;
   color: rgba(239, 236, 229, 0.8);
   font-size: 1.05rem;
@@ -477,6 +487,9 @@
   .reasons li {
     grid-template-columns: 2.5rem minmax(0, 1fr);
   }
+  .reasons li {
+    row-gap: var(--space-2);
+  }
   .reasons p {
     grid-column: 2;
   }
@@ -489,6 +502,22 @@
 }
 
 @media (max-width: 640px) {
+  /* On a phone the film gets the room: no figures, no buttons (the menu and the
+     next sections carry them), and a lighter lede. */
+  .heroFoot {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .heroFoot .cta,
+  .heroFoot .figures {
+    display: none;
+  }
+  .section:global(#faq) {
+    padding-bottom: var(--space-5);
+  }
+  .terms dd {
+    white-space: nowrap;
+  }
   .figures {
     gap: var(--space-4);
   }
@@ -499,7 +528,7 @@
     font-size: 1.6rem;
   }
   .lede {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
   .terms div + div {
     padding-left: var(--space-2);
