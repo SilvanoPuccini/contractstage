@@ -43,7 +43,7 @@ export default function ProjectPage() {
       <div className={styles.missing}>
         <h1>No live project with this id</h1>
         <p>It may have been closed: a finished project burns its token and leaves the chain state. </p>
-        <Link href="/">See the live projects</Link>
+        <Link href="/projects">See the live projects</Link>
       </div>
     );
   }
@@ -61,6 +61,7 @@ export default function ProjectPage() {
       <header className={`bleed opening ${styles.opening}`}>
         <Photo
           className={styles.cover}
+          motion="shrink"
           shot={media.cover}
           muted={media.muted}
           sizes="100vw"
@@ -68,7 +69,7 @@ export default function ProjectPage() {
         />
         <div className={styles.veil} aria-hidden="true" />
         <div className={`frame ${styles.openingText}`}>
-          <Link href="/#projects" className={styles.back}>
+          <Link href="/projects" className={styles.back}>
             All projects
           </Link>
           <span className={`status chip ${d.status}`}>{STATUS_LABEL[d.status]}</span>
@@ -87,14 +88,14 @@ export default function ProjectPage() {
             <section aria-labelledby="gallery" className={styles.section}>
               <h2 id="gallery">{media.muted ? "Where the works stopped" : d.status === "Completed" ? "As delivered" : "When it is finished"}</h2>
               <div className={styles.gallery}>
-                <Photo shot={media.gallery[0]!} muted={media.muted} sizes="(min-width: 1100px) 52rem, 100vw" />
+                <Photo shot={media.gallery[0]!} muted={media.muted} motion="reveal" sizes="(min-width: 1100px) 52rem, 100vw" />
                 {media.gallery.length > 1 && (
                   <div
                     className={styles.rest}
                     style={{ gridTemplateColumns: `repeat(${(media.gallery.length - 1) % 3 === 0 ? 3 : Math.min(2, media.gallery.length - 1)}, minmax(0, 1fr))` }}
                   >
                     {media.gallery.slice(1).map((s) => (
-                      <Photo key={s.src} shot={s} muted={media.muted} sizes="(min-width: 1100px) 26rem, 50vw" />
+                      <Photo key={s.src} shot={s} muted={media.muted} motion="reveal" sizes="(min-width: 1100px) 26rem, 50vw" />
                     ))}
                   </div>
                 )}
@@ -112,7 +113,7 @@ export default function ProjectPage() {
               </p>
               <div className={styles.site}>
                 {media.site.slice(0, 2).map((s) => (
-                  <Photo key={s.src} shot={s} sizes="(min-width: 1100px) 26rem, 50vw" />
+                  <Photo key={s.src} shot={s} motion="reveal" sizes="(min-width: 1100px) 26rem, 50vw" />
                 ))}
               </div>
             </section>
@@ -120,7 +121,9 @@ export default function ProjectPage() {
 
           <section className={styles.section} aria-labelledby="stages">
             <h2 id="stages">Stages</h2>
-            <StageBar project={project} names={names} />
+            <div data-fill>
+              <StageBar project={project} names={names} />
+            </div>
             <ol className={styles.stages}>
               {d.milestones.map((m, i) => {
                 const released = i < d.next || d.status === "Completed";
@@ -148,7 +151,7 @@ export default function ProjectPage() {
                               : `Due ${day(m.deadline)}`}
                       </span>
                       {released && i === d.next - 1 && d.evidence && (
-                        <span className={`hash ${styles.evidence}`}>Inspection evidence {short(d.evidence, 12)}</span>
+                        <span className={`hash ${styles.evidence}`}>Inspection report sealed on-chain: {short(d.evidence, 12)}</span>
                       )}
                     </div>
                     <span className={`num ${styles.stageAmount}`}>{amount(m.amount)} tUSD</span>
@@ -176,7 +179,7 @@ export default function ProjectPage() {
               </dd>
             </div>
             <div>
-              <dt>Shares outstanding</dt>
+              <dt>Investors&apos; shares</dt>
               <dd className="num">{amount(d.shares)}</dd>
             </div>
             <div>
@@ -188,7 +191,7 @@ export default function ProjectPage() {
           <ProjectActions project={project} names={names} />
 
           <details className={styles.ledger}>
-            <summary>On-chain record of this trust</summary>
+            <summary>Check this trust yourself</summary>
             <dl>
               <dt>Project id</dt>
               <dd className="hash">{d.id}</dd>
@@ -202,7 +205,7 @@ export default function ProjectPage() {
               <dd className="hash">{d.payout}</dd>
               <dt>Platform fee</dt>
               <dd>
-                {d.feeBps} basis points (next stage:{" "}
+                {d.feeBps / 100}% of each stage (next stage:{" "}
                 {d.milestones[d.next] ? `${amount(milestoneFee(d.milestones[d.next]!.amount, d.feeBps))} tUSD` : "none"})
               </dd>
               {d.status === "Failed" && d.shares > 0n && (
@@ -211,9 +214,15 @@ export default function ProjectPage() {
                   <dd>{amount(refundAmount(1000n, project.vault, d.shares))} tUSD</dd>
                 </>
               )}
-              <dt>Held at</dt>
+              <dt>Latest transaction</dt>
               <dd className="hash">
-                {project.utxo.input.txHash}#{project.utxo.input.outputIndex}
+                <a
+                  href={`https://${config.network === "mainnet" ? "" : `${config.network}.`}cardanoscan.io/transaction/${project.utxo.input.txHash}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {short(project.utxo.input.txHash, 12)}, on Cardanoscan
+                </a>
               </dd>
             </dl>
           </details>

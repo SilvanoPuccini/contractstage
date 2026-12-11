@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { Mark } from "@/components/Logo";
+import { Motion } from "@/components/Motion";
 import { TopBar } from "@/components/TopBar";
 import { ChainProvider } from "@/lib/chain";
 import { publicConfig } from "@/lib/server-config";
@@ -24,21 +25,25 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <ChainProvider config={config}>
           <TopBar />
+          <Motion />
           <main>
             <div className="frame">{children}</div>
           </main>
           <footer>
             <div className="frame">
               <div className="lead">
-                <span className="mark">
+                <span className="mark notranslate" translate="no">
                   <Mark size={44} />
                   ContractStage
                 </span>
                 <p>Construction trusts on Cardano. The money waits on-chain and is paid one inspected stage at a time.</p>
               </div>
-              <p className="wordmark" aria-hidden="true">
-                ContractStage
-              </p>
+              {/* The name across the full width, fitted by the drawing itself so it is never cut. */}
+              <svg className="wordmark notranslate" viewBox="0 0 1000 178" aria-hidden="true">
+                <text x="2" y="138" textLength="996" lengthAdjust="spacingAndGlyphs">
+                  ContractStage
+                </text>
+              </svg>
               <div className="fine">
                 <span>
                   Running on Cardano {config.network}

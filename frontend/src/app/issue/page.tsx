@@ -115,15 +115,15 @@ export default function Issue() {
         <fieldset className="form" style={{ border: 0, padding: 0, margin: 0 }}>
           <legend style={{ fontWeight: 800, fontSize: "var(--step-1)", marginBottom: "var(--space-2)" }}>Who signs</legend>
           <label>
-            Developer: key hash or address (empty: you)
+            Developer&apos;s wallet address (leave empty to use yours)
             <input value={developer} onChange={(e) => setDeveloper(e.target.value)} />
           </label>
           <label>
-            Verifier: key hash or address (empty: you)
+            Independent inspector&apos;s wallet address (leave empty to use yours)
             <input value={verifier} onChange={(e) => setVerifier(e.target.value)} />
           </label>
           <label>
-            Payout address, where released stages are paid (empty: your address)
+            Where each paid stage is sent (leave empty to use your address)
             <input value={payout} onChange={(e) => setPayout(e.target.value)} />
           </label>
         </fieldset>

@@ -36,16 +36,19 @@ export default function Portfolio() {
       <header className="form">
         <h1>Portfolio</h1>
         <p className="muted">
-          One share is one tUSD invested in a project. Shares stay in your wallet; if a project fails, they are what you
-          burn to take back your part of its vault.
+          One share is one tUSD invested in a project. Your shares live in your wallet and prove what you own; if a
+          project stops, you hand them back to receive your part of what is left in its trust.
         </p>
       </header>
 
       <section className="form" aria-labelledby="tusd">
         <h2 id="tusd">Test stablecoin</h2>
         <p>
-          You hold <strong className="num">{amount(tusd)} tUSD</strong>. tUSD exists only on test networks so you can try
-          ContractStage; on mainnet a project raises in a real stablecoin.
+          You hold <strong className="num">{amount(tusd)} tUSD</strong>. tUSD exists only on test networks so you can try{" "}
+          <span className="notranslate" translate="no">
+            ContractStage
+          </span>
+          ; on mainnet a project raises in a real stablecoin.
         </p>
         {config.network !== "mainnet" && (
           <div>
@@ -70,7 +73,7 @@ export default function Portfolio() {
         </h2>
         {held.length === 0 && (
           <p className="muted">
-            No shares yet. <Link href="/">Pick a project that is raising</Link>.
+            No shares yet. <Link href="/projects">Pick a project that is raising</Link>.
           </p>
         )}
         <ol className={styles.list}>

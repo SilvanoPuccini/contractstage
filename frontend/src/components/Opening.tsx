@@ -1,106 +1,78 @@
 "use client";
 
-import { scroll } from "motion";
+import { animate, scroll } from "motion";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import styles from "./opening.module.css";
 
-type Mode = "still" | "loop" | "scrub";
-
-// The opening of the home page: a film of a finished tower that opens out of
-// a rounded card (CSS, so it runs before any script) and, on a desktop with a
-// mouse, plays forward and back with the scroll while the section is pinned.
-// Elsewhere the film loops; with reduced motion or data saving only its
-// poster shows. The words on top are the same in every case.
+// The opening of the home page: a film of a finished building that plays on
+// its own, under the lines of a floor plan that draw themselves once (CSS, so
+// they run before any script). As the page scrolls on, the film folds into a
+// card. With reduced motion or data saving only the poster shows; the words
+// on top are the same in every case.
 export function Opening({ src, poster, children }: { src: string; poster: string; children: ReactNode }) {
   const section = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const [mode, setMode] = useState<Mode>("still");
+  const card = useRef<HTMLDivElement>(null);
+  const [moving, setMoving] = useState(false);
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (still || saving) return;
-    const desktop = window.matchMedia("(min-width: 900px) and (pointer: fine)").matches;
-    setMode(desktop ? "scrub" : "loop");
+    setMoving(!still && !saving);
   }, []);
 
   useEffect(() => {
-    const v = video.current;
-    if (!v || mode === "still") return;
-    v.muted = true;
-    if (mode === "loop") {
-      void v.play().catch(() => undefined);
-      return;
-    }
-
-    // Scrub: the scroll sets where the film should be; each frame moves it a
-    // little of the way there, so fast scrolling still looks like footage.
-    const el = section.current!;
-    let wanted = 0;
-    let frame = 0;
-    const tick = () => {
-      if (v.duration && Math.abs(v.currentTime - wanted) > 0.01) {
-        v.currentTime += (wanted - v.currentTime) * 0.12;
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
+    if (!moving || !card.current || !section.current) return;
+    const el = card.current;
     const stop = scroll(
-      (progress: number) => {
-        if (v.duration) wanted = progress * (v.duration - 0.05);
-        el.style.setProperty("--progress", progress.toFixed(4));
-        el.style.setProperty("--late", Math.max(0, (progress - 0.55) / 0.45).toFixed(4));
-      },
-      { target: el, offset: ["start start", "end end"] },
+      animate(
+        el,
+        { clipPath: ["inset(0% 0% 0% 0% round 0px)", "inset(6% 4% 10% 4% round 28px)"], scale: [1, 0.96] },
+        { ease: "linear" },
+      ),
+      { target: section.current, offset: ["start start", "end start"] },
     );
     return () => {
-      cancelAnimationFrame(frame);
       stop();
+      el.style.clipPath = "";
+      el.style.transform = "";
     };
-  }, [mode]);
+  }, [moving]);
 
   return (
-    <section ref={section} className={`bleed opening ${styles.opening} ${mode === "scrub" ? styles.scrub : ""}`}>
-      <div className={styles.scene}>
-        <div className={styles.card}>
-          {mode === "still" ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className={styles.film} src={poster} alt="" aria-hidden="true" />
-          ) : (
-            <video
-              ref={video}
-              className={styles.film}
-              poster={poster}
-              muted
-              playsInline
-              loop={mode === "loop"}
-              autoPlay={mode === "loop"}
-              preload="auto"
-              aria-hidden="true"
-            >
-              <source src={src} type="video/mp4" />
-            </video>
-          )}
-          <div className={styles.veil} aria-hidden="true" />
-          <PlanLines />
-        </div>
-        <div className={`frame ${styles.words}`}>{children}</div>
+    <section ref={section} className={`bleed opening ${styles.opening}`}>
+      <div ref={card} className={styles.card}>
+        {moving ? (
+          <video className={styles.film} poster={poster} muted playsInline loop autoPlay preload="auto" aria-hidden="true">
+            <source src={src} type="video/mp4" />
+          </video>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={styles.film} src={poster} alt="" aria-hidden="true" />
+        )}
+        <div className={styles.veil} aria-hidden="true" />
+        <Plan />
       </div>
+      <div className={`frame ${styles.words}`}>{children}</div>
     </section>
   );
 }
 
-// Thin drawing lines over the film, as on a set of plans: a setting-out
-// frame with corner ticks and a dimension line along the base.
-function PlanLines() {
+// A floor plan in thin lines: outer walls, partitions, door swings and the
+// dimension lines around it. Each stroke draws once, one after another.
+function Plan() {
+  const strokes = [
+    "M140 780 H1460 V150 H140 Z",
+    "M140 470 H620 M620 150 V780 M1020 150 V560 H1460",
+    "M820 560 V780 M1020 560 H820",
+    "M620 300 a120 120 0 0 1 -120 120 M1020 400 a90 90 0 0 0 90 90 M820 690 a70 70 0 0 1 70 -70",
+  ];
   return (
-    <svg className={styles.plan} viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke">
-        <rect x="40" y="70" width="920" height="470" vectorEffect="non-scaling-stroke" />
-        <path d="M40 40v20M20 70h10M960 40v20M970 70h10M40 550v20M20 540h10M960 550v20M970 540h10" vectorEffect="non-scaling-stroke" />
-        <path d="M640 70v470" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
-      </g>
+    <svg className={styles.plan} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {strokes.map((d, i) => (
+        <path key={i} d={d} pathLength={1} style={{ animationDelay: `${0.4 + i * 0.35}s` }} />
+      ))}
+      <path className={styles.dim} d="M80 110 H1520 M80 840 H1520 M80 90 V860 M1520 90 V860" />
     </svg>
   );
 }

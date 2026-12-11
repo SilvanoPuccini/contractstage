@@ -143,7 +143,7 @@ export function ProjectActions({ project, names }: { project: Project; names: st
         <section key="release" className={styles.panel}>
           <h2>Release stage {d.next + 1}: {stage}</h2>
           <p className="muted">
-            Pays {amount(next.amount)} tUSD, less the platform fee, to the payout address. Attach the inspection report:
+            Pays {amount(next.amount)} tUSD, less the platform fee, to the developer&apos;s account fixed at issue. Attach the inspection report:
             only its fingerprint (SHA-256) goes on-chain.
           </p>
           <form
@@ -251,7 +251,7 @@ export function ProjectActions({ project, names }: { project: Project; names: st
         >
           <div className="row">
             <label>
-              Shares to burn
+              Shares to hand back
               <input inputMode="numeric" value={refundShares || shares.toString()} onChange={(e) => setRefundShares(e.target.value)} />
             </label>
             <button type="submit" disabled={action.busy || burn <= 0n || burn > shares}>

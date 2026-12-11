@@ -1,0 +1,53 @@
+.stories {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
+/* Until the motion runs, only the first photograph shows. */
+.frame + .frame {
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.ticks {
+  position: absolute;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1.1rem, 2.5vw, 2rem);
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+}
+
+.tick {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: rgba(239, 236, 229, 0.3);
+  overflow: hidden;
+}
+
+.tick i {
+  display: block;
+  height: 100%;
+  background: var(--on-night);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.tick:first-child i {
+  transform: scaleX(1);
+}

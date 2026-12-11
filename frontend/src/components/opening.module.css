@@ -1,35 +1,28 @@
+/* The opening: a full-screen film that plays on its own, a floor plan drawn
+   over it, and the headline set at the foot. Nothing starts invisible. */
+
 .opening {
   position: relative;
-  height: 100svh;
-  min-height: 38rem;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
   background: var(--night);
-}
-
-/* Desktop scrub: the section is tall and its scene stays pinned while the
-   film runs; the next section slides up over the last part of it. */
-.scrub {
-  height: 250svh;
-  margin-bottom: -60svh;
-}
-
-.scene {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 38rem;
-  overflow: hidden;
 }
 
 .card {
   position: absolute;
   inset: 0;
+  z-index: -1;
   overflow: hidden;
-  background: var(--night-2);
+  background: #000;
+  will-change: clip-path, transform;
 }
 
+/* On load the film opens out of a rounded card. */
 @media (prefers-reduced-motion: no-preference) {
   .card {
-    animation: open 1.5s var(--ease) 0.1s both;
+    animation: open 1.5s var(--ease) 0.1s backwards;
   }
 }
 
@@ -47,24 +40,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(calc(1.02 + var(--progress, 0) * 0.06));
 }
 
 .veil {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(10, 11, 12, 0.5) 0%, rgba(10, 11, 12, 0.08) 32%, rgba(10, 11, 12, 0.8) 100%),
-    linear-gradient(90deg, rgba(10, 11, 12, 0.55) 0%, rgba(10, 11, 12, 0) 62%);
-}
-
-/* Darkens as the film reaches its end and the next section arrives. */
-.veil::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--night);
-  opacity: calc(var(--late, 0) * 0.75);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 11, 12, 0.58) 0%,
+    rgba(10, 11, 12, 0.06) 28%,
+    rgba(10, 11, 12, 0.22) 55%,
+    rgba(10, 11, 12, 0.93) 100%
+  );
 }
 
 .plan {
@@ -72,25 +59,43 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  color: rgba(239, 236, 229, 0.17);
   pointer-events: none;
+}
+
+.plan path {
+  fill: none;
+  stroke: rgba(239, 236, 229, 0.24);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.plan .dim {
+  stroke: rgba(239, 236, 229, 0.15);
+  stroke-dasharray: 4 8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan path:not(.dim) {
+    stroke-dasharray: 1;
+    animation: draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .words {
   position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-top: var(--bar);
-  padding-bottom: clamp(2rem, 7vh, 4.5rem);
+  width: 100%;
+  display: grid;
+  gap: clamp(0.9rem, 3svh, 1.75rem);
+  padding-top: calc(var(--bar) + clamp(1.5rem, 7svh, 4.5rem));
+  padding-bottom: clamp(1.5rem, 5svh, 3.5rem);
   color: var(--on-night);
-  transform: translateY(calc(var(--late, 0) * -16vh));
-}
-
-@media (max-width: 899px) {
-  .plan {
-    display: none;
-  }
 }

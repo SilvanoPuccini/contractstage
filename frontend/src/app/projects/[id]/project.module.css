@@ -26,7 +26,7 @@
 /* The cover opens out of a rounded card, as the home page's film does. */
 @media (prefers-reduced-motion: no-preference) {
   .cover {
-    animation: open 1.4s var(--ease) 0.05s both;
+    animation: open 1.4s var(--ease) 0.05s backwards;
   }
 }
 

@@ -383,17 +383,23 @@ footer .mark svg {
 
 /* The name, drawn in outline across the whole width: a sign on a hoarding. */
 footer .wordmark {
-  margin: var(--space-4) 0 0;
-  max-width: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--space-5) 0 var(--space-3);
+  overflow: visible;
+  user-select: none;
+}
+
+footer .wordmark text {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(3.2rem, 13.4vw, 13.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(239, 236, 229, 0.26);
-  user-select: none;
+  font-size: 176px;
+  letter-spacing: -0.05em;
+  fill: none;
+  stroke: rgba(239, 236, 229, 0.26);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
 }
 
 footer .fine {
@@ -580,4 +586,64 @@ textarea {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ section heads */
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-5);
+  align-items: end;
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.sectionTitle {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.labelNum {
+  font-family: var(--display);
+  letter-spacing: 0;
+  color: var(--gold);
+  padding-right: 0.9rem;
+  border-right: 1px solid var(--rule);
+}
+
+.sectionHead h2 {
+  font-size: clamp(2.5rem, 6vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.sectionNote {
+  color: var(--stone);
+  max-width: 44ch;
+}
+
+@media (max-width: 899px) {
+  .sectionHead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav a[href="/#how"] {
+    display: none;
+  }
 }

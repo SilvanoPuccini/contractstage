@@ -9,7 +9,8 @@ import { useChain } from "@/lib/chain";
 import { errorText, short } from "@/lib/format";
 
 const LINKS = [
-  { href: "/", label: "Projects" },
+  { href: "/projects", label: "Projects" },
+  { href: "/#how", label: "How it works" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/issue", label: "Issue a project" },
 ];
@@ -20,7 +21,7 @@ export function TopBar() {
   const [problem, setProblem] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   // On pages that open on a full-bleed picture the bar floats over it.
-  const over = pathname === "/" || pathname.startsWith("/projects/");
+  const over = pathname === "/" || pathname.startsWith("/projects");
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     if (!over) return;
@@ -33,13 +34,13 @@ export function TopBar() {
   return (
     <header className={over ? (solid ? "topbar over solid" : "topbar over") : "topbar"}>
       <div className="frame">
-        <Link href="/" className="brand" aria-label="ContractStage home">
+        <Link href="/" className="brand notranslate" translate="no" aria-label="ContractStage home">
           <Mark size={38} />
           ContractStage
         </Link>
         <nav className="nav" aria-label="Main">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}>
+            <Link key={l.href} href={l.href} aria-current={pathname === l.href || (l.href === "/projects" && pathname.startsWith("/projects/")) ? "page" : undefined}>
               {l.label}
             </Link>
           ))}

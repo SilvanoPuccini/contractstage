@@ -10,15 +10,18 @@ type Props = {
   priority?: boolean;
   muted?: boolean;
   style?: CSSProperties;
+  /** A scroll effect the page's motion layer applies (see Motion.tsx). */
+  motion?: "reveal" | "parallax" | "shrink";
 };
 
 // A photograph from /photos at the width the layout needs. Plain <img>: the
 // files are already WebP at two widths, so there is nothing to optimise.
-export function Photo({ shot, sizes, className, priority, muted, style }: Props) {
+export function Photo({ shot, sizes, className, priority, muted, style, motion }: Props) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className={className}
+      data-motion={motion}
       src={`/photos/${shot.src}-1600.webp`}
       srcSet={srcSet(shot.src)}
       sizes={sizes}
