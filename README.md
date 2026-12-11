@@ -12,6 +12,13 @@ including the platform, can move the money any other way.
 
 Live on preprod: **https://contractstage.vercel.app**. Pitch deck: [`docs/pitch.pdf`](docs/pitch.pdf). Security model: [`docs/SECURITY.md`](docs/SECURITY.md).
 
+**Status at submission (13 Dec 2026):** complete on preprod. The validator
+covers the whole life of a project (raise, stage releases, failure, refunds,
+close), `just build` and `just test` pass (unit tests plus devnet end-to-end
+tests), four demo projects run on preprod, one per state, and the web app
+lets anyone browse them, invest with a CIP-30 wallet and claim a refund. What
+comes next is in the [Roadmap](#roadmap).
+
 Built for the Cardano DevEx Hackathon (Always True + IOG) with
 [`cardano-init`](https://github.com/input-output-hk/cardano-init) and IOG's
 [contracts-library](https://github.com/input-output-hk/contracts-library).
@@ -160,9 +167,9 @@ after the fact.
   software they run on top: the KYC co-signing desk, reporting, and project
   set-up. *Assumption to validate with pilots: a monthly subscription per
   issuer.*
-- **Investors pay nothing to enter.** They get small tickets in a dollar
-  stablecoin, a live view of the vault, and an automatic exit if the project
-  fails.
+- **Investors pay nothing to enter.** They buy into the works at cost, without
+  the developer's margin, in a dollar stablecoin, with a live view of the
+  vault and an automatic refund of the unspent money if the works stop.
 
 Example: a USD 2 million project released in full pays USD 40,000 in fees at
 2 %, spread over the construction period. *(Illustrative; real fee levels
@@ -192,12 +199,22 @@ RealT or Lofty (finished buildings in the US). ContractStage focuses on the
 riskiest and most common moment, **construction**, in Latin America.
 
 ### Roadmap
-1. Pilot with one regulated issuer on preprod, then mainnet with USDCx.
-2. A **construction account** for released money: a contracts-library Smart
+ContractStage does not replace real-estate law or the legal trust: it
+automates the audit and cuts off the diversion of funds. The next steps make
+it fit how construction trusts work today.
+
+1. **Fractional model (Q1 2027).** A minimum ticket per project, and a
+   pro-rata payout of the sale proceeds when the building is sold. The payout
+   reuses the refund code path that already exists: burn `k` shares, take
+   `k / shares` of the vault.
+2. **Cost overruns (Q2 2027).** A top-up round when costs rise, approved by
+   the investors, as a construction trust does today.
+3. Pilot with one regulated issuer on preprod, then mainnet with USDCx.
+4. A **construction account** for released money: a contracts-library Smart
    wallet that can only pay approved suppliers (`full_recipient_allow_list`).
-3. Rental income distribution to share holders, and a secondary market among
+5. Rental income distribution to share holders, and a secondary market among
    verified investors.
-4. External audit before mainnet.
+6. External audit before mainnet.
 
 ## Deployed on preprod
 
