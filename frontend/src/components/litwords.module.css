@@ -1,0 +1,22 @@
+.lit {
+  view-timeline-name: --lit;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lit span {
+      animation: light linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(20% + var(--i) * 40% / var(--n)) cover calc(20% + (var(--i) + 1) * 40% / var(--n));
+    }
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 1;
+  }
+}

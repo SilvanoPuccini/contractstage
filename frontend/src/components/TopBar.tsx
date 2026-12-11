@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Mark } from "@/components/Logo";
 import { useChain } from "@/lib/chain";
@@ -21,9 +21,17 @@ export function TopBar() {
   const [open, setOpen] = useState(false);
   // On pages that open on a full-bleed picture the bar floats over it.
   const over = pathname === "/" || pathname.startsWith("/projects/");
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    if (!over) return;
+    const check = () => setSolid(window.scrollY > 24);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [over]);
 
   return (
-    <header className={over ? "topbar over" : "topbar"}>
+    <header className={over ? (solid ? "topbar over solid" : "topbar over") : "topbar"}>
       <div className="frame">
         <Link href="/" className="brand" aria-label="ContractStage home">
           <Mark size={38} />

@@ -1,0 +1,151 @@
+.sim {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.inputs {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--night-2);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+}
+
+.inputs label {
+  margin-top: var(--space-2);
+}
+
+.inputs input {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding: 0.5rem 0.85rem;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.presets button {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.presets button[aria-pressed="true"] {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--brass-light);
+}
+
+.note {
+  font-size: var(--step--1);
+  color: var(--brass-deep);
+}
+
+.outputs {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.figures dt {
+  font-size: var(--step--1);
+  color: var(--stone);
+}
+
+.figures dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--on-night);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: var(--space-3);
+  font-size: var(--step--1);
+  color: var(--stone);
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  font-weight: 400;
+}
+
+.table thead th {
+  font-size: var(--step--1);
+  color: var(--stone);
+  vertical-align: bottom;
+}
+
+.table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.table tbody th {
+  color: var(--on-night);
+}
+
+.table td:last-child {
+  color: var(--brass-light);
+}
+
+.index {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 899px) {
+  .sim {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .inputs {
+    padding: var(--space-4);
+  }
+  .figures dd {
+    font-size: 1.8rem;
+  }
+  .table {
+    font-size: 0.85rem;
+  }
+  .table thead th {
+    font-size: 0.72rem;
+  }
+}

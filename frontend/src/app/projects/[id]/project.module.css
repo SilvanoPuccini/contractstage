@@ -23,6 +23,22 @@
   object-fit: cover;
 }
 
+/* The cover opens out of a rounded card, as the home page's film does. */
+@media (prefers-reduced-motion: no-preference) {
+  .cover {
+    animation: open 1.4s var(--ease) 0.05s both;
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(9% 7% round 24px);
+  }
+  to {
+    clip-path: inset(0% 0% round 0px);
+  }
+}
+
 .veil {
   position: absolute;
   inset: 0;

@@ -4,8 +4,11 @@ import Link from "next/link";
 
 import type { Project } from "contractstage-off-chain";
 
-import { Film } from "@/components/Film";
+import { LitWords } from "@/components/LitWords";
+import { Marquee } from "@/components/Marquee";
+import { Opening } from "@/components/Opening";
 import { Photo } from "@/components/Photo";
+import { Simulator } from "@/components/Simulator";
 import { StageBar } from "@/components/StageBar";
 import { useChain } from "@/lib/chain";
 import { amount, day, splitName, STATUS_LABEL } from "@/lib/format";
@@ -17,210 +20,141 @@ const SECURITY = "https://github.com/SilvanoPuccini/contractstage/blob/main/docs
 
 type Entry = { name: string; location: string; summary: string; milestoneNames: string[] } | undefined;
 
+// Open raises first, then sites under way, delivered and stopped.
+const ORDER: Record<string, number> = { Raising: 0, Building: 1, Completed: 2, Failed: 3 };
+
+const paidStages = (p: Project) => (p.datum.status === "Completed" ? p.datum.milestones.length : p.datum.next);
+
 export default function Home() {
   const { config, projects, error } = useChain();
   const entryOf = (p: Project): Entry => config.catalog[p.datum.id];
   const nameOf = (p: Project) => splitName(entryOf(p)?.name ?? `Project ${p.datum.id.slice(0, 8)}`);
 
-  // Open raises first, then sites under way, delivered and stopped.
-  const ORDER = { Raising: 0, Building: 1, Completed: 2, Failed: 3 } as Record<string, number>;
   const list = [...(projects ?? [])].sort((a, b) => (ORDER[a.datum.status] ?? 9) - (ORDER[b.datum.status] ?? 9));
-  const featured =
-    list.find((p) => p.datum.status === "Raising") ?? list.find((p) => p.datum.status === "Building") ?? list[0];
   const held = list.reduce((sum, p) => sum + p.vault, 0n);
-  const paidStages = list.reduce(
-    (sum, p) => sum + (p.datum.status === "Completed" ? p.datum.milestones.length : p.datum.next),
-    0,
-  );
+  const stagesPaid = list.reduce((sum, p) => sum + paidStages(p), 0);
+
+  const facts = list.flatMap((p) => {
+    const title = nameOf(p).title;
+    const d = p.datum;
+    switch (d.status) {
+      case "Raising":
+        return [`${title}: ${Math.round((Number(d.raised) / (Number(d.goal) || 1)) * 100)}% raised`];
+      case "Building":
+        return [`${title}: ${d.next} of ${d.milestones.length} stages paid`];
+      case "Completed":
+        return [`${title}: delivered`];
+      default:
+        return [`${title}: stopped, refunds open`];
+    }
+  });
+  const marquee =
+    list.length > 0
+      ? [...facts, "Two signatures for every payment", "A late stage opens refunds", `${amount(held)} tUSD held in trust`]
+      : [];
 
   return (
     <>
-      <section className={`bleed opening ${styles.hero}`} aria-labelledby="hero-title">
-        <Film className={styles.film} src="/video/tower-walkthrough.mp4" poster="/video/tower-walkthrough.webp" />
-        <div className={styles.veil} aria-hidden="true" />
-        <div className={`frame ${styles.heroText}`}>
-          <h1 id="hero-title" className={styles.giant}>
-            Invest in buildings paid for one stage at a time.
-          </h1>
-          <div className={styles.heroFoot}>
-            <div className={styles.pitch}>
-              <p className={styles.lede}>
-                Your money waits in an on-chain trust. The developer is paid a stage only when they and an independent
-                inspector both sign. If a stage runs late, the project stops and every investor takes back their share.
-              </p>
-              <div className={styles.cta}>
-                <a className={`button ${styles.light}`} href="#projects">
-                  See the projects
-                </a>
-                <a className={`button ${styles.glass}`} href="#how">
-                  How the trust works
-                </a>
-              </div>
+      <Opening src="/video/tower-walkthrough.mp4" poster="/video/tower-walkthrough.webp">
+        <h1 className={styles.giant}>Buildings paid for one stage at a time.</h1>
+        <div className={styles.heroFoot}>
+          <div className={styles.pitch}>
+            <p className={styles.lede}>
+              Invest in real-estate projects whose money waits in a trust on Cardano and reaches the site only after an
+              independent inspector signs off each stage.
+            </p>
+            <div className={styles.cta}>
+              <a className="button" href="#projects">
+                See the projects
+              </a>
+              <a className={`button secondary ${styles.glass}`} href="#simulator">
+                Run the numbers
+              </a>
             </div>
-            {projects !== null && list.length > 0 && (
-              <dl className={styles.figures} aria-label={`ContractStage on Cardano ${config.network}`}>
-                <div>
-                  <dt>Projects on-chain</dt>
-                  <dd className="num">{list.length}</dd>
-                </div>
-                <div>
-                  <dt>Held in trust, tUSD</dt>
-                  <dd className="num">{amount(held)}</dd>
-                </div>
-                <div>
-                  <dt>Stages paid after inspection</dt>
-                  <dd className="num">{paidStages}</dd>
-                </div>
-              </dl>
-            )}
           </div>
+          {list.length > 0 && (
+            <dl className={styles.figures} aria-label={`ContractStage on Cardano ${config.network}`}>
+              <div>
+                <dt>Projects on-chain</dt>
+                <dd className="num">{list.length}</dd>
+              </div>
+              <div>
+                <dt>Held in trust, tUSD</dt>
+                <dd className="num">{amount(held)}</dd>
+              </div>
+              <div>
+                <dt>Stages paid after inspection</dt>
+                <dd className="num">{stagesPaid}</dd>
+              </div>
+            </dl>
+          )}
         </div>
-      </section>
+      </Opening>
 
-      {error && <p className="notice error">{error}</p>}
+      <div className={styles.after}>
+        <Marquee items={marquee} label="Live from the chain" />
 
-      {featured && (
-        <FeaturedProject project={featured} name={nameOf(featured)} entry={entryOf(featured)} network={config.network} />
-      )}
+        {error && <p className="notice error">{error}</p>}
 
-      <section id="projects" aria-labelledby="projects-title" className={styles.projects}>
-        <div className={styles.head}>
-          <h2 id="projects-title">Projects</h2>
-          <p className="muted">
-            Read live from Cardano {config.network}: every figure on these cards is the state of the trust on-chain right
-            now.
-          </p>
-        </div>
-
-        {projects === null && !error && <p className="muted">Reading the chain…</p>}
-        {projects?.length === 0 && (
-          <p className="muted">
-            No live projects yet. <Link href="/issue">Issue the first one</Link>.
-          </p>
-        )}
-
-        <ol className={styles.grid}>
-          {list.map((p) => {
-            const d = p.datum;
-            const next = d.milestones[d.next];
-            const entry = entryOf(p);
-            const name = nameOf(p);
-            const media = mediaFor(p, entry);
-            return (
-              <li key={d.id}>
-                <Link href={`/projects/${d.id}`} className={styles.card}>
-                  <div className={styles.cardImage}>
-                    <Photo shot={media.cover} muted={media.muted} sizes="(min-width: 900px) 42rem, 100vw" />
-                    <span className={`status chip ${d.status}`}>{STATUS_LABEL[d.status]}</span>
-                  </div>
-                  <div className={styles.cardBody}>
-                    <div>
-                      <h3>{name.title}</h3>
-                      <p className="muted">
-                        {[name.kind, entry?.location ?? "Location not published"].filter(Boolean).join(" in ")}
-                      </p>
-                    </div>
-                    <StageBar project={p} names={entry?.milestoneNames} />
-                    <dl className={styles.facts}>
-                      <div>
-                        <dt>Raised, tUSD</dt>
-                        <dd className="num">
-                          {amount(d.raised)} <span className={styles.of}>of {amount(d.goal)}</span>
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>In trust, tUSD</dt>
-                        <dd className="num">{amount(p.vault)}</dd>
-                      </div>
-                      <div>
-                        <dt>
-                          {d.status === "Raising"
-                            ? "Raise closes"
-                            : d.status === "Failed"
-                              ? "Refunded, tUSD"
-                              : next
-                                ? "Next stage due"
-                                : "Stages paid"}
-                        </dt>
-                        <dd className="num">
-                          {d.status === "Raising"
-                            ? day(d.raiseDeadline)
-                            : d.status === "Failed"
-                              ? `${amount(d.raised - d.shares)} of ${amount(d.raised)}`
-                              : next
-                                ? day(next.deadline)
-                                : `${d.milestones.length} of ${d.milestones.length}`}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      <section id="how" aria-labelledby="how-title" className={styles.how}>
-        <div className={styles.howImage}>
-          <Photo
-            shot={{ src: "site-team", alt: "Inspector, developer and architect reviewing drawings on site" }}
-            sizes="(min-width: 900px) 40rem, 100vw"
+        <section className={styles.manifesto} aria-label="What ContractStage is">
+          <LitWords
+            className={styles.manifestoText}
+            text="Your money waits in a trust on Cardano. The developer is paid one stage at a time, only after an independent inspector signs that the work is done. If a stage runs late, the project stops and every investor takes back their share."
           />
-        </div>
-        <div className={styles.howText}>
-          <h2 id="how-title">How the trust works</h2>
-          <ol className={styles.steps}>
-            <li>
-              <h3>You invest</h3>
-              <p>
-                You fund a project in a stablecoin and receive one share per unit. The issuer checks who you are before
-                it co-signs the investment.
-              </p>
-            </li>
-            <li>
-              <h3>Each stage is inspected, then paid</h3>
-              <p>
-                The trust pays the developer one stage at a time, only with the developer&apos;s and an independent
-                inspector&apos;s signatures. Nobody can move the money alone, not even the platform.
-              </p>
-            </li>
-            <li>
-              <h3>A late stage stops the project</h3>
-              <p>
-                If a stage misses its deadline, anyone can stop the project. Every investor then burns their shares and
-                takes back their part of what is left in the trust.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
+        </section>
 
-      <section className={`bleed ${styles.guard}`} aria-labelledby="guard-title">
-        <div className="frame">
-          <div className={styles.guardHead}>
-            <h2 id="guard-title">Nobody can move the money alone.</h2>
-            <p>
+        <section id="projects" className={styles.section} aria-labelledby="projects-title">
+          <header className={styles.head}>
+            <h2 id="projects-title">
+              Projects <span className="turn">on-chain.</span>
+            </h2>
+            <p className="muted">
+              Read live from Cardano {config.network}. Every figure below is the state of the trust right now, not a
+              brochure.
+            </p>
+          </header>
+
+          {projects === null && !error && <p className="muted">Reading the chain…</p>}
+          {projects?.length === 0 && (
+            <p className="muted">
+              No live projects yet. <Link href="/issue">Issue the first one</Link>.
+            </p>
+          )}
+
+          <ol className={styles.panels}>
+            {list.map((p, i) => (
+              <Panel key={p.datum.id} index={i + 1} project={p} name={nameOf(p)} entry={entryOf(p)} />
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.section} aria-labelledby="why-title">
+          <header className={styles.head}>
+            <h2 id="why-title">
+              Paid only for <span className="turn">what stands.</span>
+            </h2>
+            <p className="muted">
               The rules live in a Cardano validator, not in a company policy. The platform cannot pay itself early, a
               developer cannot skip an inspection, and a stalled site cannot keep your money.
             </p>
-          </div>
-          <ul className={styles.guarantees}>
+          </header>
+          <ol className={styles.reasons}>
             <li>
               <h3>Two keys for every payment</h3>
               <p>
                 A stage is paid only with the developer&apos;s and the inspector&apos;s signatures, to the payout address
-                fixed at issue.
+                fixed when the project was issued.
               </p>
             </li>
             <li>
-              <h3>Deadlines enforce themselves</h3>
-              <p>Once a stage is late, anyone can stop the project. No committee has to agree.</p>
+              <h3>Deadlines that enforce themselves</h3>
+              <p>Once a stage is late, anyone can stop the project. No committee has to agree, no one has to be asked.</p>
             </li>
             <li>
               <h3>Refunds to the last unit</h3>
               <p>
-                Investors burn shares and take back their exact part of what is left, rounded in the trust&apos;s favour.
+                Investors burn their shares and take back their exact part of what is left, rounded in the trust&apos;s
+                favour so it can always pay everyone.
               </p>
             </li>
             <li>
@@ -230,87 +164,214 @@ export default function Home() {
                 <a href={SECURITY}>Read the security model</a>.
               </p>
             </li>
-          </ul>
-        </div>
-      </section>
+          </ol>
+        </section>
 
-      <section className={styles.developers} aria-labelledby="dev-title">
-        <div className={styles.devText}>
-          <h2 id="dev-title">Raising for your next building?</h2>
-          <p className="muted">
-            Set the stages, the inspector and the deadlines. Investors watch the money land in the trust and leave it only
-            as the work is certified. The platform earns a fee on each stage it releases, and nothing before.
-          </p>
-          <div>
-            <Link className="button" href="/issue">
-              Issue a project
-            </Link>
+        {list.length > 0 && (
+          <section id="simulator" className={styles.section} aria-labelledby="sim-title">
+            <header className={styles.head}>
+              <h2 id="sim-title">
+                Run the numbers <span className="turn">before you sign.</span>
+              </h2>
+              <p className="muted">
+                Pick a project and an amount. The figures come from its terms on-chain, with the same rounding the
+                validator uses.
+              </p>
+            </header>
+            <Simulator
+              options={list.map((p) => ({
+                project: p,
+                title: nameOf(p).title,
+                stages: entryOf(p)?.milestoneNames ?? [],
+              }))}
+            />
+          </section>
+        )}
+
+        <section className={styles.section} aria-labelledby="steps-title">
+          <header className={styles.head}>
+            <h2 id="steps-title">
+              Three steps <span className="turn">to your share.</span>
+            </h2>
+          </header>
+          <ol className={styles.steps}>
+            <li>
+              <h3>Get approved</h3>
+              <p>
+                Connect a Cardano wallet. The issuer checks who you are and co-signs your investments: a regulated raise,
+                not an anonymous pool.
+              </p>
+            </li>
+            <li>
+              <h3>Invest in the stablecoin</h3>
+              <p>
+                Your units go into the project&apos;s trust and you receive one share for each. Nobody can spend them
+                until the raise closes and the first stage is certified.
+              </p>
+            </li>
+            <li>
+              <h3>Watch every stage</h3>
+              <p>
+                Each payment to the site lands on-chain with the inspector&apos;s evidence. If a stage misses its
+                deadline, you claim your refund yourself, in one transaction.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <section className={styles.section} aria-labelledby="faq-title">
+          <div className={styles.faq}>
+            <h2 id="faq-title">
+              Before <span className="turn">you invest.</span>
+            </h2>
+            <div className={styles.questions}>
+              {FAQ.map((q, i) => (
+                <details key={i} name="faq" open={i === 0}>
+                  <summary>{q.q}</summary>
+                  <p>{q.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className={styles.devImage}>
-          <Photo shot={{ src: "signing", alt: "A developer signing a contract" }} sizes="(min-width: 900px) 36rem, 100vw" />
-        </div>
-      </section>
+        </section>
+
+        <section className={`bleed ${styles.closing}`} aria-labelledby="dev-title">
+          <Photo
+            className={styles.closingPhoto}
+            shot={{ src: "signing", alt: "A developer signing a contract" }}
+            sizes="100vw"
+          />
+          <div className={`frame ${styles.closingText}`}>
+            <h2 id="dev-title">
+              Raising for <span className="turn">your next building?</span>
+            </h2>
+            <p>
+              Set the stages, the inspector and the deadlines. Investors watch the money land in the trust and leave it
+              only as the work is certified. The platform earns a fee on each stage it releases, and nothing before.
+            </p>
+            <div className={styles.cta}>
+              <Link className="button" href="/issue">
+                Issue a project
+              </Link>
+              <a className={`button secondary ${styles.glass}`} href={SECURITY}>
+                Read the security model
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
     </>
   );
 }
 
-function FeaturedProject({
+const FAQ = [
+  {
+    q: "What happens if the works fall behind?",
+    a: "Every stage has a deadline written into the trust. Once one passes unpaid, anyone can mark the project as stopped, and every investor can then burn their shares and take back their part of what is still in the trust.",
+  },
+  {
+    q: "Can the platform or the developer take the money early?",
+    a: "No. The validator only releases the next stage, only before its deadline, only to the payout address fixed at issue, and only with both the developer's and the independent inspector's signatures. The platform holds none of those keys.",
+  },
+  {
+    q: "How does ContractStage make money?",
+    a: "A fee on each stage released, fixed in the project's terms when it is issued and capped at 10% by the validator. If a project stops, no further fee is ever paid.",
+  },
+  {
+    q: "Why do I need to be approved?",
+    a: "Selling shares in a building is a regulated offer. The issuer co-signs each investment after checking who is investing, so the trust only ever holds money from approved investors.",
+  },
+  {
+    q: "Is this real money?",
+    a: "Not yet. The trust runs on Cardano's preprod test network with tUSD, a test stablecoin with no value, and the photographs are illustrative.",
+  },
+];
+
+function Panel({
+  index,
   project,
   name,
   entry,
-  network,
 }: {
+  index: number;
   project: Project;
   name: { title: string; kind: string | null };
   entry: Entry;
-  network: string;
 }) {
   const d = project.datum;
   const media = mediaFor(project, entry);
-  const raisedPct = Math.round((Number(d.raised) / (Number(d.goal) || 1)) * 100);
+  const goal = Number(d.goal) || 1;
+  const paidOut = d.milestones.slice(0, paidStages(project)).reduce((s, m) => s + Number(m.amount), 0);
+  const pct = Math.round(((d.status === "Raising" ? Number(d.raised) : paidOut) / goal) * 100);
+  const pctLabel =
+    d.status === "Raising"
+      ? "of the goal raised"
+      : d.status === "Failed"
+        ? "paid out before the stop"
+        : "of the goal paid to the site";
+
   return (
-    <section className={styles.featured} aria-labelledby="featured-title">
-      <Link href={`/projects/${d.id}`} className={styles.featuredMedia} aria-hidden="true" tabIndex={-1}>
-        <Photo className={styles.featuredCover} shot={media.cover} muted={media.muted} sizes="(min-width: 900px) 52rem, 100vw" priority />
-        {media.gallery.slice(0, 2).map((s) => (
-          <Photo key={s.src} shot={s} muted={media.muted} sizes="(min-width: 900px) 18rem, 50vw" />
-        ))}
+    <li className={styles.panel}>
+      <Link href={`/projects/${d.id}`} className={styles.panelMedia} tabIndex={-1} aria-hidden="true">
+        <Photo shot={media.cover} muted={media.muted} sizes="(min-width: 900px) 84rem, 100vw" />
+        <span className={`status chip ${d.status}`}>{STATUS_LABEL[d.status]}</span>
+        <span className={styles.index}>{String(index).padStart(2, "0")}</span>
       </Link>
-      <div className={styles.featuredBody}>
-        <span className={`status ${d.status}`}>{STATUS_LABEL[d.status]}</span>
-        <h2 id="featured-title">{name.title}</h2>
-        <p className={styles.featuredKind}>{[name.kind, entry?.location].filter(Boolean).join(" in ")}</p>
-        {entry?.summary && <p className="muted">{entry.summary}</p>}
-        <div className={styles.progress}>
-          <StageBar project={project} names={entry?.milestoneNames} />
-          <p className="num">
+      <div className={styles.panelBody}>
+        <div className={styles.panelLead}>
+          <h3>
+            <Link href={`/projects/${d.id}`}>{name.title}</Link>
+          </h3>
+          <p className="muted">{[name.kind, entry?.location].filter(Boolean).join(" in ")}</p>
+          <p className={styles.when}>
             {d.status === "Raising"
-              ? `${raisedPct}% of the goal raised`
-              : `${d.status === "Completed" ? d.milestones.length : d.next} of ${d.milestones.length} stages paid`}
+              ? `Raise closes ${day(d.raiseDeadline)}`
+              : d.status === "Building" && d.milestones[d.next]
+                ? `Next stage due ${day(d.milestones[d.next].deadline)}`
+                : d.status === "Completed"
+                  ? "All stages paid"
+                  : "Refunds open"}
           </p>
-        </div>
-        <dl className={styles.featuredFacts}>
-          <div>
-            <dt>Goal, tUSD</dt>
-            <dd className="num">{amount(d.goal)}</dd>
+          <div className={styles.progress}>
+            <p className={`num ${styles.pct}`}>{pct}%</p>
+            <p className={styles.pctLabel}>{pctLabel}</p>
           </div>
-          <div>
-            <dt>Stages</dt>
-            <dd className="num">{d.milestones.length}</dd>
-          </div>
-          <div>
-            <dt>{d.status === "Raising" ? "Raise closes" : "In trust, tUSD"}</dt>
-            <dd className="num">{d.status === "Raising" ? day(d.raiseDeadline) : amount(project.vault)}</dd>
-          </div>
-        </dl>
-        <div>
-          <Link className="button" href={`/projects/${d.id}`}>
+          <StageBar project={project} names={entry?.milestoneNames} />
+          <Link className={styles.more} href={`/projects/${d.id}`}>
             {d.status === "Raising" ? "View the project and invest" : "View the project"}
           </Link>
         </div>
-        <p className={styles.small}>On Cardano {network}. Images are illustrative.</p>
+        <table className={styles.stages}>
+          <thead>
+            <tr>
+              <th scope="col">Stage</th>
+              <th scope="col">tUSD</th>
+              <th scope="col">Due</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.milestones.map((m, i) => {
+              const state =
+                i < paidStages(project)
+                  ? "Paid"
+                  : d.status === "Failed"
+                    ? "Stopped"
+                    : i === d.next && d.status === "Building"
+                      ? "In progress"
+                      : "Planned";
+              return (
+                <tr key={i}>
+                  <th scope="row">{entry?.milestoneNames[i] ?? `Stage ${i + 1}`}</th>
+                  <td className="num">{amount(m.amount)}</td>
+                  <td className="num">{day(m.deadline)}</td>
+                  <td className={styles[`state${state.replace(" ", "")}`]}>{state}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
-    </section>
+    </li>
   );
 }

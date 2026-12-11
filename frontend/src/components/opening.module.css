@@ -1,0 +1,96 @@
+.opening {
+  position: relative;
+  height: 100svh;
+  min-height: 38rem;
+  background: var(--night);
+}
+
+/* Desktop scrub: the section is tall and its scene stays pinned while the
+   film runs; the next section slides up over the last part of it. */
+.scrub {
+  height: 250svh;
+  margin-bottom: -60svh;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 38rem;
+  overflow: hidden;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: open 1.5s var(--ease) 0.1s both;
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(11% 9% round 28px);
+  }
+  to {
+    clip-path: inset(0% 0% round 0px);
+  }
+}
+
+.film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.02 + var(--progress, 0) * 0.06));
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 11, 12, 0.5) 0%, rgba(10, 11, 12, 0.08) 32%, rgba(10, 11, 12, 0.8) 100%),
+    linear-gradient(90deg, rgba(10, 11, 12, 0.55) 0%, rgba(10, 11, 12, 0) 62%);
+}
+
+/* Darkens as the film reaches its end and the next section arrives. */
+.veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  opacity: calc(var(--late, 0) * 0.75);
+}
+
+.plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(239, 236, 229, 0.17);
+  pointer-events: none;
+}
+
+.words {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: var(--bar);
+  padding-bottom: clamp(2rem, 7vh, 4.5rem);
+  color: var(--on-night);
+  transform: translateY(calc(var(--late, 0) * -16vh));
+}
+
+@media (max-width: 899px) {
+  .plan {
+    display: none;
+  }
+}

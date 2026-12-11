@@ -36,6 +36,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 </span>
                 <p>Construction trusts on Cardano. The money waits on-chain and is paid one inspected stage at a time.</p>
               </div>
+              <p className="wordmark" aria-hidden="true">
+                ContractStage
+              </p>
               <div className="fine">
                 <span>
                   Running on Cardano {config.network}

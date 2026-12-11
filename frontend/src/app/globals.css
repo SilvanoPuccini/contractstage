@@ -1,29 +1,38 @@
-/* ContractStage: a development house's sales suite. Night-time concrete and
-   glass for the openings, warm paper for reading, brass for the few things
-   that take a hand. Bricolage Grotesque sets the headlines large and tight;
-   Inter carries text, figures and tables. */
+/* ContractStage: a development house's sales suite after dark. Night
+   concrete for every surface, gold for the few things that take a hand.
+   Bricolage Grotesque sets the headlines large and tight; Inter carries
+   text, figures and tables. */
 
 :root {
-  --night: #101315;
-  --night-2: #181c1f;
-  --night-line: rgba(242, 240, 235, 0.14);
-  --on-night: #f2f0eb;
-  --on-night-soft: rgba(242, 240, 235, 0.68);
+  color-scheme: dark;
 
-  --paper: #f4f2ee;
-  --panel: #fbfaf7;
-  --ink: #16191b;
-  --stone: #5f6366;
-  --rule: #dcd8cf;
-  --rule-strong: #16191b;
-  --brass: #a9854f;
-  --brass-deep: #84663a;
-  --brass-light: #cfae76;
+  --night: #121314;
+  --night-2: #1a1b1d;
+  --night-3: #232528;
+  --night-line: rgba(239, 236, 229, 0.12);
+  --on-night: #efece5;
+  --on-night-soft: rgba(239, 236, 229, 0.62);
 
-  --raising: #84663a;
-  --building: #2c5a73;
-  --completed: #3b6e53;
-  --failed: #9c3b2c;
+  /* The reading surfaces are the night itself: every page is dark. */
+  --paper: var(--night);
+  --panel: var(--night-2);
+  --ink: var(--on-night);
+  --stone: rgba(239, 236, 229, 0.6);
+  --rule: rgba(239, 236, 229, 0.12);
+  --rule-strong: rgba(239, 236, 229, 0.5);
+
+  /* Gold: the one colour that takes a hand. */
+  --gold: #c9a45c;
+  --gold-soft: rgba(201, 164, 92, 0.16);
+  --on-gold: #141210;
+  --brass: var(--gold);
+  --brass-deep: #d6b673;
+  --brass-light: #ddc28a;
+
+  --raising: #d6b673;
+  --building: #86b6d0;
+  --completed: #84c4a0;
+  --failed: #e48a76;
 
   --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
   --sans: "Inter Variable", "Inter", system-ui, sans-serif;
@@ -40,9 +49,11 @@
   --space-5: 2.5rem;
   --space-6: 4rem;
   --space-7: 6.5rem;
+  --space-8: 9rem;
   --measure: 64ch;
   --page: 84rem;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bar: 4.75rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 *,
@@ -148,19 +159,34 @@ img {
 }
 
 .topbar {
-  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(18, 19, 20, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--rule);
-  position: relative;
-  z-index: 20;
 }
 
-/* Over a full-bleed photograph or film: glass, light type. */
+/* Over a full-bleed film or photograph the bar floats, clear until the
+   page scrolls, then turns to smoked glass. */
 .topbar.over {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
-  background: linear-gradient(180deg, rgba(10, 12, 13, 0.62), rgba(10, 12, 13, 0));
-  border-bottom: 0;
-  color: var(--on-night);
+  background: linear-gradient(180deg, rgba(8, 9, 10, 0.55), rgba(8, 9, 10, 0));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+.topbar.over.solid {
+  background: rgba(18, 19, 20, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--rule);
 }
 
 .topbar .frame {
@@ -184,11 +210,7 @@ img {
 }
 
 .brand svg {
-  color: var(--brass-deep);
-}
-
-.topbar.over .brand svg {
-  color: var(--brass-light);
+  color: var(--gold);
 }
 
 .brand:hover {
@@ -211,12 +233,7 @@ img {
   border-bottom: 1px solid transparent;
 }
 
-.topbar.over .nav a {
-  color: var(--on-night-soft);
-}
-
-.nav a:hover,
-.topbar.over .nav a:hover {
+.nav a:hover {
   color: inherit;
 }
 
@@ -233,30 +250,12 @@ img {
   gap: 0.45em;
 }
 
-.topbar.over .network {
-  color: var(--on-night-soft);
-}
-
 .network::before {
   content: "";
   width: 0.5em;
   height: 0.5em;
   border-radius: 50%;
   background: #4f9a72;
-}
-
-.topbar.over button.wallet {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(242, 240, 235, 0.4);
-  color: var(--on-night);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.topbar.over button.wallet:hover:not(:disabled) {
-  background: var(--on-night);
-  border-color: var(--on-night);
-  color: var(--ink);
 }
 
 .wallet-menu {
@@ -267,7 +266,7 @@ img {
   color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: 12px;
-  box-shadow: 0 24px 48px -24px rgba(16, 19, 21, 0.5);
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
   padding: var(--space-2);
   min-width: 15rem;
   z-index: 30;
@@ -321,8 +320,10 @@ main:has(.opening) {
 }
 
 .notice {
-  border-left: 3px solid var(--brass);
+  border-left: 3px solid var(--gold);
   background: var(--panel);
+  position: relative;
+  z-index: 1;
   padding: var(--space-3) var(--space-4);
   margin-block: var(--space-4);
 }
@@ -336,10 +337,14 @@ main:has(.opening) {
 }
 
 footer {
+  position: relative;
+  z-index: 1;
   background: var(--night);
   color: var(--on-night-soft);
+  border-top: 1px solid var(--rule);
   padding: var(--space-6) 0 var(--space-5);
   font-size: var(--step--1);
+  overflow: hidden;
 }
 
 footer .frame {
@@ -353,8 +358,6 @@ footer .lead {
   align-items: end;
   gap: var(--space-4);
   flex-wrap: wrap;
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--night-line);
 }
 
 footer .lead p {
@@ -375,7 +378,22 @@ footer .mark {
 }
 
 footer .mark svg {
-  color: var(--brass-light);
+  color: var(--gold);
+}
+
+/* The name, drawn in outline across the whole width: a sign on a hoarding. */
+footer .wordmark {
+  margin: var(--space-4) 0 0;
+  max-width: none;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(3.2rem, 13.4vw, 13.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(239, 236, 229, 0.26);
+  user-select: none;
 }
 
 footer .fine {
@@ -383,6 +401,8 @@ footer .fine {
   justify-content: space-between;
   gap: var(--space-3);
   flex-wrap: wrap;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
 }
 
 footer a {
@@ -396,9 +416,9 @@ button,
   font: inherit;
   font-weight: 600;
   font-size: 0.95rem;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
   padding: 0.75rem 1.4rem;
   border-radius: 999px;
   cursor: pointer;
@@ -415,23 +435,23 @@ button,
 
 button:hover:not(:disabled),
 .button:hover {
-  background: var(--brass-deep);
-  border-color: var(--brass-deep);
-  color: #fff;
+  background: var(--brass-light);
+  border-color: var(--brass-light);
+  color: var(--on-gold);
 }
 
 button.secondary,
 .button.secondary {
-  background: transparent;
-  color: var(--ink);
-  border-color: rgba(22, 25, 27, 0.35);
+  background: rgba(239, 236, 229, 0.04);
+  color: var(--on-night);
+  border-color: rgba(239, 236, 229, 0.3);
 }
 
 button.secondary:hover:not(:disabled),
 .button.secondary:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--on-night);
+  border-color: var(--on-night);
+  color: var(--night);
 }
 
 button:disabled {
@@ -466,7 +486,7 @@ textarea:focus,
 select:focus {
   outline: none;
   border-color: var(--brass);
-  box-shadow: 0 0 0 3px rgba(169, 133, 79, 0.2);
+  box-shadow: 0 0 0 3px var(--gold-soft);
 }
 
 textarea {
@@ -524,11 +544,24 @@ textarea {
   color: var(--failed);
 }
 
-/* The same status, set on a photograph: a light pill. */
+/* The same status, set on a photograph: a pill of smoked glass. */
 .status.chip {
-  background: rgba(251, 250, 247, 0.94);
+  background: rgba(14, 15, 16, 0.66);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(239, 236, 229, 0.14);
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
+}
+
+/* A headline whose second half turns gold: the statement, then the turn. */
+.turn {
+  color: var(--gold);
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--on-gold);
 }
 
 @media (prefers-reduced-motion: reduce) {
