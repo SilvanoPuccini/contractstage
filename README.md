@@ -84,6 +84,63 @@ The full protocol, with every rule the validator enforces, is in
 [`spec/contractstage.md`](spec/contractstage.md). The threat model and the test
 behind each defense are in [`docs/SECURITY.md`](docs/SECURITY.md).
 
+## The web app
+
+Live at **https://contractstage.vercel.app**, code in [`frontend/`](frontend/).
+
+### Why it looks like a sales suite
+
+The people who put money into a building off plan are used to buying from a
+developer's showroom: large photographs, a walk-through film, plans and a
+delivery date. A trust that asks them to connect a wallet has to feel at least
+as serious as that, or it loses them before they read how the money is
+protected. So the site borrows the language of premium real estate (night
+tones, one gold accent, generous type, a film of a finished tower) and puts
+the chain's guarantees inside it: every figure on the page is read from the
+trust on Cardano, not written into a brochure.
+
+### What each page does
+
+| Page | For | What it shows and does |
+|---|---|---|
+| Home (`/`) | Investors and developers | What ContractStage is: an opening film, a strip of live facts, how the trust works, the four on-chain guarantees, one open project up close, an **investment calculator**, a call to developers, and questions and answers |
+| Projects (`/projects`) | Investors | Every project offered, read live from its trust: one numbered panel each with its photographs, progress and stage table (amount, deadline, paid / in progress / planned / stopped) |
+| Project (`/projects/[id]`) | Investors, developer, inspector | Photographs, the stages with the evidence hash of each paid stage, the vault, and the actions the connected wallet is allowed to take: invest (co-signed by the issuer), release a stage (developer and inspector), mark as failed after a missed deadline (anyone), refund (share holders) |
+| Portfolio (`/portfolio`) | Investors | The shares the wallet holds in each project and free test tUSD on preprod |
+| Issue a project (`/issue`) | Developers and issuers | A form that sets the goal, the stages and their deadlines, the inspector and the payout address, and creates the project on-chain |
+
+The calculator takes a project and an amount and shows the shares received,
+the part of the project they represent, what each stage pays to the site, and
+what would come back if the site stopped before each stage. It uses the
+off-chain library's `refundAmount` and `milestoneFee`, which round exactly as
+the validator does.
+
+### How it is built
+
+- **No database.** The chain is the record. The browser reads projects through
+  a narrow proxy (`/api/chain`) that keeps the API key on the server and only
+  forwards the endpoints the app uses. Transactions are built in the browser
+  with the off-chain library and signed in the person's CIP-30 wallet (Lace,
+  Eternl): the wallet is the login.
+- **The issuer desk** (`/api/issuer`) is the only part that signs on the
+  server: it adds the issuer's KYC co-signature to an investment after
+  checking that the transaction does nothing else (see
+  [`frontend/src/lib/issuer-policy.ts`](frontend/src/lib/issuer-policy.ts) and
+  its tests).
+- **Motion with restraint.** The opening film plays on its own under a floor
+  plan whose lines draw themselves once, and folds into a card as the page
+  scrolls on. Project photographs are uncovered by a curtain and then follow
+  one another like stories; progress bars fill as they appear; the closing
+  photograph moves slower than the page. All of it uses
+  [`motion`](https://motion.dev) (`animate`, `inView`, `scroll`) on HTML that is
+  already complete: every word is readable without JavaScript, nothing starts
+  invisible, and with reduced motion or data saving the page stays still.
+- **Type and mark.** Bricolage Grotesque for headlines, Inter for text and
+  figures, and Bodoni Moda for the CS initials of the mark, drawn as outlines
+  around an art deco tower so the logo never waits on a font.
+- Responsive down to 360 px, keyboard focus visible, contrast checked against
+  the dark ground.
+
 ## Business case
 
 ### The problem
@@ -184,6 +241,7 @@ Each release pays 98 % to the developer and the 2 % fee to the treasury in the s
 | Issuer co-signing desk (KYC gate) with its signing policy and tests | **New** | `frontend/src/app/api/issuer/`, `frontend/src/lib/issuer-policy.ts` |
 | 33 adversarial property tests: 26 attacks that must fail and 7 honest twins that must pass | **New** | `on-chain/validators/attacks.test.ak` |
 | Photographs and the opening film | Author's own image bank (AI-generated) | `frontend/public/`; illustrative, not the actual sites, and the site says so |
+| Typefaces (Bricolage Grotesque, Inter, Bodoni Moda) and the `motion` animation library | Open source (SIL Open Font License, MIT) | `frontend/package.json`; the CS mark is our own drawing |
 
 We read the other contracts-library modules and chose not to use them here:
 Event-triggered assets hold capital in ADA (a construction budget is in
