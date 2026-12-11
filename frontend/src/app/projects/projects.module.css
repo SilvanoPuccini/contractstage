@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  min-height: min(52rem, 88svh);
+  min-height: max(36rem, 100svh);
   display: grid;
   align-items: end;
   isolation: isolate;
@@ -14,6 +14,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Keep the inspectors' heads in frame on wide, short screens. */
+  object-position: 50% 18%;
 }
 
 .hero::before {
@@ -40,7 +42,7 @@
 }
 
 .title {
-  font-size: clamp(2.8rem, min(8.4vw, 13svh), 8.2rem);
+  font-size: clamp(2.8rem, min(7.6vw, 11svh), 7.6rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
   max-width: 12ch;
