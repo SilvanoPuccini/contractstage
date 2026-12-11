@@ -187,9 +187,9 @@ async function main(): Promise<void> {
   const completed = await create(
     "completed",
     {
-      name: "Patio Palermo — Retrofit",
-      location: "Buenos Aires, CABA",
-      summary: "Retrofit of a 1940s building into 6 lofts. Delivered.",
+      name: "Lofts La Perla — Retrofit",
+      location: "Mar del Plata, Buenos Aires",
+      summary: "Retrofit of a 1940s seafront building into 6 lofts. Delivered.",
       milestoneNames: ["Demolition and structure", "Finishes and delivery"],
     },
     terms(now + 7 * DAY, [

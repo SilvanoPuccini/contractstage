@@ -3,6 +3,7 @@ import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Mark } from "@/components/Logo";
@@ -50,6 +51,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   {config.devnet ? " (local devnet)" : ""}. tUSD is a test stablecoin with no value.
                 </span>
                 <span>Images are illustrative, not photographs of the sites.</span>
+                <nav className="legal-links" aria-label="Legal">
+                  <Link href="/terms">Terms of use</Link>
+                  <Link href="/privacy">Privacy</Link>
+                </nav>
               </div>
             </div>
           </footer>

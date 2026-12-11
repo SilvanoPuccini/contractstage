@@ -5,8 +5,8 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import styles from "./opening.module.css";
 
-// The opening of the home page: a film of a finished building that plays on
-// its own, under the lines of a floor plan that draw themselves once (CSS, so
+// The opening of the home page: a film of a finished building that plays
+// once on its own and rests on its last frame, under the lines of a floor plan that draw themselves once (CSS, so
 // they run before any script). As the page scrolls on, the film folds into a
 // card. With reduced motion or data saving only the poster shows; the words
 // on top are the same in every case.
@@ -43,7 +43,7 @@ export function Opening({ src, poster, children }: { src: string; poster: string
     <section ref={section} className={`bleed opening ${styles.opening}`}>
       <div ref={card} className={styles.card}>
         {moving ? (
-          <video className={styles.film} poster={poster} muted playsInline loop autoPlay preload="auto" aria-hidden="true">
+          <video className={styles.film} poster={poster} muted playsInline autoPlay preload="auto" aria-hidden="true">
             <source src={src} type="video/mp4" />
           </video>
         ) : (

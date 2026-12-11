@@ -647,3 +647,24 @@ textarea {
     display: none;
   }
 }
+
+/* A page translator drops the spaces around words it must leave alone. */
+html[class*="translated"] .name {
+  margin-inline: 0.28em;
+}
+
+footer .legal-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+footer .legal-links a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+footer .legal-links a:hover {
+  color: var(--on-night);
+  border-bottom-color: var(--gold);
+}

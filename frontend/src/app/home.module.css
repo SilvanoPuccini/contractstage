@@ -110,6 +110,11 @@
   border-bottom: 1px solid var(--rule);
 }
 
+/* The next section's rule closes the list: no second line above it. */
+.reasons li:last-child {
+  border-bottom: 0;
+}
+
 .reasons li::before {
   content: counter(reason, decimal-leading-zero);
   color: var(--gold);

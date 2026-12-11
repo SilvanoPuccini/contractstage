@@ -126,7 +126,7 @@ export default function Home() {
               <h3>Each stage is inspected, then paid</h3>
               <p>
                 The trust pays the developer one stage at a time, only with the developer&apos;s and the independent
-                inspector&apos;s signatures. Nobody can move the money alone, not even <Name />.
+                inspector&apos;s signatures. Nobody can move the money alone, not even the platform.
               </p>
             </li>
             <li data-rise>
@@ -180,7 +180,7 @@ export default function Home() {
         <section id="featured" className={styles.section} aria-labelledby="featured-title">
           <SectionHead num="03" label="On offer now" id="featured-title" title="One project," turn="up close.">
             <p>
-              An example of what you can invest in today. Every project on <Name /> is presented like this, with its
+              An example of what you can invest in today. Every project here is presented like this, with its
               stages, its deadlines and its trust, live from the chain.
             </p>
           </SectionHead>
@@ -223,7 +223,7 @@ export default function Home() {
           </h2>
           <p>
             Set the stages, the inspector and the deadlines. Investors watch the money land in the trust and leave it
-            only as the work is certified. <Name /> earns a fee on each stage it releases, and nothing before.
+            only as the work is certified. The platform earns a fee on each stage it releases, and nothing before.
           </p>
           <div className={styles.cta}>
             <Link className="button" href="/issue">
@@ -273,11 +273,7 @@ const FAQ = [
     a: "No. The trust only releases the next stage, only before its deadline, only to the account fixed when the project was issued, and only with both the developer's and the independent inspector's signatures. The platform holds none of those keys.",
   },
   {
-    q: (
-      <>
-        How does <Name /> make money?
-      </>
-    ),
+    q: "How does the platform make money?",
     a: "A fee on each stage released, fixed in the project's terms when it is issued and never above 10%. If a project stops, no further fee is ever paid.",
   },
   {
@@ -305,7 +301,7 @@ const FAQ = [
 /** The product's name: never put through a page translator. */
 function Name() {
   return (
-    <span className="notranslate" translate="no">
+    <span className="notranslate name" translate="no">
       ContractStage
     </span>
   );

@@ -83,19 +83,21 @@ export function Simulator({ options }: { options: Option[] }) {
         )}
       </div>
 
+      {/* Figures are marked translate="no": a page translator would otherwise
+          replace them with copies that no longer update as the amount changes. */}
       <div className={styles.outputs} aria-live="polite">
         <dl className={styles.figures}>
           <div>
             <dt>Shares you receive</dt>
-            <dd className="num">{amount(units)}</dd>
+            <dd className="num" translate="no">{amount(units)}</dd>
           </div>
           <div>
             <dt>Your part of the project</dt>
-            <dd className="num">{partPct < 0.01 && units > 0n ? "<0.01" : partPct.toFixed(2)}%</dd>
+            <dd className="num" translate="no">{partPct < 0.01 && units > 0n ? "<0.01" : partPct.toFixed(2)}%</dd>
           </div>
           <div>
             <dt>Platform fee per stage</dt>
-            <dd className="num">{(d.feeBps / 100).toFixed(d.feeBps % 100 === 0 ? 0 : 2)}%</dd>
+            <dd className="num" translate="no">{(d.feeBps / 100).toFixed(d.feeBps % 100 === 0 ? 0 : 2)}%</dd>
           </div>
         </dl>
         <table className={styles.table}>
@@ -117,9 +119,9 @@ export function Simulator({ options }: { options: Option[] }) {
                 <th scope="row">
                   <span className={styles.index}>{String(i + 1).padStart(2, "0")}</span> {r.name}
                 </th>
-                <td className="num">{amount(r.released)}</td>
-                <td className="num">{amount(r.yours)}</td>
-                <td className="num">{amount(r.back)}</td>
+                <td className="num" translate="no">{amount(r.released)}</td>
+                <td className="num" translate="no">{amount(r.yours)}</td>
+                <td className="num" translate="no">{amount(r.back)}</td>
               </tr>
             ))}
           </tbody>
